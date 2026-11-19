@@ -1,0 +1,10 @@
+# Pi 5(측정 전용)용. 학습·내보내기는 서버에서 한다(requirements.txt).
+# onnxruntime 은 서버 평가와 같은 1.31.1 로 고정한다(2026-10-30; PyPI 에 cp311–cp314 manylinux_2_28 aarch64 휠 있음, Python ≥ 3.11).
+# aarch64 휠은 CPU 실행기만 들어 있다(XNNPACK·ACL 없음, 디바이스 조사). 나머지는 설치된 판을 setup_pi.sh 가 logs/pi_env_record.txt 에 기록한다.
+# numpy 는 핀하지 않는다: Raspberry Pi OS Trixie 의 Python 3.13 에는 numpy 1.x 휠이 없고, 여기 패키지는 모두 numpy 2 와 맞는다(서버의 numpy<2 규칙은 서버 conda 환경 이야기).
+onnxruntime==1.31.1
+numpy
+opencv-python-headless
+pandas
+pyyaml
+requests

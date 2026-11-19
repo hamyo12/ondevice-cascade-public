@@ -1,0 +1,17 @@
+split	env	frames	clips	scenes	ship_boxes	어망부표_boxes	어망부표_scenes
+train	daecheon2	21045	332	13	28334	2942	9
+train	jeju1	1882	1574	587	2415	18	14
+train	jeongja1	19753	345	41	24615	809	5
+train	yeosu5	2763	694	155	5203	284	33
+val	daecheon2	2787	47	5	3586	445	3
+val	jeongja1	3394	59	16	4471	118	4
+test	daecheon2	5128	86	6	5852	828	4
+test	jeongja1	5738	105	30	7888	231	6
+other	yeosu7	980	333	115	1092	97	17
+other	yeosu8	3154	709	104	5510	77	10
+train	(합계)	45443	2945	796	60567	4053	61
+val	(합계)	6181	106	21	8057	563	7
+test	(합계)	10866	191	36	13740	1059	10
+other	(합계)	4134	1042	219	6602	174	27
+같은 이미지 짝 누수(train ∩ val/test/other 그룹): 0
+이웃 클립 누수(split_envs 의 val/test 클립 중 같은 날 번호 차이 ≤3 인 train 클립이 있는 것): 0/297

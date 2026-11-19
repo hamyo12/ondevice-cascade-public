@@ -1,0 +1,12 @@
+date: 2026-11-01T20:54:47+09:00
+mode: report-only (governor·스왑 미고정)
+governor: ondemand 
+swap: 1 개
+load: 0.13 0.53 2.53  (다른 사용자 작업이 섞이면 지연 측정이 오염된다)
+temp=36.7'C
+throttled=0x50000
+frequency(0)=1900022784
+thermal_zone0: 35.9 C
+               total        used        free      shared  buff/cache   available
+Mem:            8058         804        5833          19        1578        7254
+Swap:           2047         507        1540

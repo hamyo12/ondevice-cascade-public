@@ -1,0 +1,19 @@
+{
+ "runs": "logs/vlm50_1101_1939/vlm_q4_k_m_det_224.jsonl",
+ "n": 50,
+ "skipped": 2,
+ "T_s": {
+  "mean": 15.01,
+  "p50": 15.02,
+  "p95": 15.53,
+  "max": 15.76
+ },
+ "prompt_ms_p50": 14398.0,
+ "prompt_tokens_p50": 218,
+ "predicted_ms_p50": 577.3,
+ "N_max_per_min": {
+  "by_p50": 3.99,
+  "by_p95": 3.86
+ },
+ "valid_answers": 50
+}

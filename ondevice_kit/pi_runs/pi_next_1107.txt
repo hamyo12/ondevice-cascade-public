@@ -1,0 +1,140 @@
+#!/usr/bin/env bash
+# ============ Pi 에서 할 일 (2026-11-07 작성) — 재현성 측정 1회 + 큐 진입 조건 채택 설정으로 E4 ============
+# 왜:
+#   (가) 재현성: 1차(10/31) · 3차 · 4차(11/01)의 핵심 단계를 다른 날 같은 스크립트로 한 번 더 잰다(성공 기준 ① ④ ⑤ ⑥ ⑩).
+#       회차 간 차이가 10% 를 넘으면 원인(전원 · 온도 등)을 기록한다. 전원이 그대로(저전압)여도 그 상태를 기록하고 잰다.
+#   (나) 큐 진입 조건: 서버 재생으로 고른 설정(2프레임 이상 이어진 트랙만 + 탐지기가 판정한 트랙은 큐에서 제외)을 Pi 실시간 E4 로 확인한다.
+#       서버 재생 예상: 지속 트랙 판단 10.3 → 15.5%, 낮은 가치 호출 10 → 0, 판단 지연 p95 33 → 41 s (analysis/2026-11-07_큐진입조건).
+#
+# 먼저 브라우저로 Pi 홈(~)에 두 파일을 올린다 (서버 JH/pi_bundle/upload_1107/ 에 있음):
+#     kit_repro_1107.zip   (2 KB 남짓: 고친 scripts/44_e4_run.py · configs/e4.yaml 두 개만. 나머지는 Pi 에 이미 있는 판과 같다)
+#     pi_next_1107.txt     (이 파일)
+# Pi 터미널에서:
+#     tmux attach -t next        (없다고 하면: tmux new -s next)
+#     bash ~/pi_next_1107.txt
+#
+# 하는 일 (약 1시간 40분):
+#   1) 탐지기 타일 지연: FP32 · INT8 xhead, 스레드 4 · 2                         약 5분   (1차와 같음, 기준 ①)
+#   2) VLM 52장: F16 · Q8_0 + 탐지기 FP32 동시, 224² (서버 캐시 끔)              약 40분  (3 · 4차와 같음, 기준 ⑤ ⑥ ⑩)
+#   3) E4 (46 전체): 4K 프레임(수평선 검출 · 저장값) → Detector-only → Cascade     약 45분  (2차와 같음 + 새 큐 설정, 기준 ④ ⑨)
+# 끝나면 "=== 결과 요약 ===" 아래부터 끝까지 보내 주거나 ~/pi_logs_repro_1107.tar.gz 를 올려 주면 된다.
+# 중간에 끊겼으면 같은 명령을 다시 치면 된다(측정은 새 폴더에 처음부터).
+# ===================================================================================================
+set -u
+K=~/ondevice_kit
+cd "$K" || { echo "!! $K 가 없다"; exit 1; }
+source ~/venv-ondevice/bin/activate || { echo "!! ~/venv-ondevice 가 없다"; exit 1; }
+exec > >(tee -a ~/pi_next_1107.out) 2>&1
+echo "시작 $(date '+%F %T')  호스트 $(hostname)"
+export LLAMA_DIR=~/llama.cpp PORT=18080
+FP32=pi_inputs/yolo11n.onnx
+INT8=pi_inputs/yolo11n_int8.onnx
+NC=52
+CROPS=pi_inputs/vlm_eval52/crops.csv
+
+echo
+echo "=== 0) 파일 확인 · 풀기 ==="
+[ -f ~/kit_repro_1107.zip ] || { echo "!! ~/kit_repro_1107.zip 이 없다 — 브라우저로 홈에 올려 주세요"; exit 1; }
+echo "sha256 (서버 값과 같아야 한다):"
+echo "  kit_repro_1107.zip 8de033a4339caace95f91375881bacf4539d2840ceb424a8b91a8e55594291d5"
+sha256sum ~/kit_repro_1107.zip
+python - <<'PY' || { echo "!! zip 풀기 실패"; exit 1; }
+import os, zipfile
+home = os.path.expanduser('~')
+with zipfile.ZipFile(os.path.join(home, 'kit_repro_1107.zip')) as f:
+    names = f.namelist()
+    bad = [n for n in names if not n.startswith('ondevice_kit/') or '..' in n or n.startswith('/')]
+    if bad:
+        raise SystemExit(f'이상한 경로 {bad[:3]}')
+    f.extractall(home)
+    print(f'kit_repro_1107.zip: {len(names)}개 풀었다 → ~/ondevice_kit/ ({", ".join(names)})')
+PY
+grep -q "def want_call" scripts/44_e4_run.py && echo "44_e4_run.py 11/07 판 확인" || { echo "!! 44_e4_run.py 가 옛 판이다"; exit 1; }
+grep -nE "^  min_hits:|^  skip_det_conf:" configs/e4.yaml
+[ -d ~/mods_e4 ] || { echo "!! ~/mods_e4 가 없다(2차 E4 때 풀어 둔 MODS 묶음)"; exit 1; }
+for f in $FP32 $INT8 "$CROPS" pi_inputs/vlm_eval52/ref_bf16_T3_224.jsonl pi_inputs/frames outputs/vlm_models/model-F16.gguf \
+         outputs/vlm_models/model-Q8_0.gguf outputs/vlm_models/mmproj-F16.gguf "$LLAMA_DIR/build/bin/llama-server"; do
+  [ -e "$f" ] && echo "있음: $f" || { echo "!! 없음: $f"; exit 1; }
+done
+pkill -f "44_e4_run.py" 2>/dev/null && sleep 2
+if pgrep -a llama-server; then echo "  llama-server 가 떠 있어 끈다"; pkill -x llama-server; sleep 3; fi
+bash env/pi_prepare_run.sh --report || true
+R=logs/repro_$(date +%m%d_%H%M); mkdir -p "$R"
+cp logs/run_state_*.txt "$R"/ 2>/dev/null || true
+
+echo
+echo "=== 1) 탐지기 타일 지연 ($(date '+%T') 시작, 약 5분) ==="
+for m in fp32:$FP32 int8:$INT8; do
+  for t in 4 2; do
+    python scripts/41_det_bench.py --model "${m#*:}" --mode tile --threads $t --out "$R/det_tile_${m%%:*}_t$t.json" > /dev/null \
+      && echo "  - ${m%%:*} 스레드 $t 끝" || echo "  !! ${m%%:*} 스레드 $t 실패"
+  done
+done
+
+echo
+echo "=== 2) VLM 52장 + 탐지기 FP32 동시 ($(date '+%T') 시작, 약 40분) ==="
+L2=$R/vlm52
+A=($FP32 "$CROPS" pi_inputs/frames $NC jeongja1)
+for ph in "F16 1 224" "Q8_0 1 224"; do
+  echo "  - [$ph] $(date '+%T')"
+  LOGDIR=$L2 PHASE="$ph" bash scripts/43_pi_baseline.sh "${A[@]}" || echo "  !! [$ph] 실패 ($L2/failed.txt)"
+done
+
+echo
+echo "=== 3) E4: 4K 프레임 → Detector-only → Cascade(새 큐 설정) ($(date '+%T') 시작, 약 45분) ==="
+L3=$R/e4; export LOGDIR=$L3
+bash scripts/46_e4_pi.sh $INT8 ~/mods_e4 2>&1 | tee "$R/e4.console.log"
+unset LOGDIR
+cp logs/run_state_*.txt "$R"/ 2>/dev/null || true
+
+echo
+echo "=== 결과 요약 ==="
+echo "결과 폴더: $R"
+python - "$R" <<'PY'
+import json, os, sys
+R = sys.argv[1]
+def j(p):
+    p = os.path.join(R, p)
+    return json.load(open(p)) if os.path.exists(p) else None
+print('[1] 탐지기 타일 추론 p50 / p95 ms (1차 10/31: FP32 186 · xhead 113, 스레드 4)')
+for m in ('fp32', 'int8'):
+    for t in (4, 2):
+        d = j(f'det_tile_{m}_t{t}.json')
+        if d:
+            x = d.get('infer_ms') or {}
+            print(f'  {m} t{t}: 추론 {x.get("p50")} / {x.get("p95")} (전처리 p50 {(d.get("prep_ms") or {}).get("p50")})')
+print('[3] 4K 프레임 (2차 11/01: 수평선 검출 p50 1,150 ms · 0.87 FPS, 저장값 0.92 FPS)')
+for n in ('det_frame_hz_t4', 'det_frame_stored_t4'):
+    d = j(os.path.join('e4', n + '.json'))
+    if d:
+        hz = d.get('horizon_ms', {}) or {}
+        print(f'  {n}: 합계 p50 {d["total_ms"]["p50"]} ms, {d["fps"]} FPS, 수평선 p50 {hz.get("p50")} ms')
+for sub in ('vlm52', 'e4'):
+    d = os.path.join(R, sub)
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if f.startswith('mem_') and f.endswith('.summary.json'):
+            m = json.load(open(os.path.join(d, f)))
+            print(f'  메모리 {sub}/{f[4:-13]}: 합계 최대 {m["sum_rss_peak_mb_sampled"]} MB, 스왑 최대 {m["swap_used_max_mb"]} MB, 최고 {m["temp_max_c"]} °C, 스로틀 {m["throttled_seen"] or "없음"}')
+PY
+echo "--- [2] VLM 52장 (3차: T F16 21.84 · Q8_0 14.88 s, 일치 52 · 50/52 / 4차 메모리 F16 4,968 · Q8_0 3,734 MB) ---"
+SUMMARY_ONLY=1 LOGDIR=$R/vlm52 bash scripts/43_pi_baseline.sh "${A[@]}" 2>/dev/null | grep -v "결과 없음"
+echo "--- [3] E4 (2차: Detector-only 414/537 ms · Cascade 2.03회/분, VLM 판단 p95 33.6 s, 호출 비율 5%) ---"
+cat "$R/e4/summary.txt" 2>/dev/null || echo "!! E4 summary.txt 가 없다"
+python - "$R/e4" <<'PY'
+import glob, json, os, sys
+for d in sorted(x for x in glob.glob(os.path.join(sys.argv[1], 'cas_*')) if os.path.isdir(x)):
+    c = json.load(open(os.path.join(d, 'config.json')))
+    tr = [json.loads(l) for l in open(os.path.join(d, 'tracks.jsonl'))]
+    need = [t for t in tr if t['decided_by'] in (None, 'vlm')]
+    n3 = [t for t in need if t['hits'] >= 3]
+    j3 = [t for t in n3 if t.get('vlm_latency_s') is not None]
+    print(f'{os.path.basename(d)}: min_hits {c["track"]["min_hits"]}, skip_det_conf {c["queue"].get("skip_det_conf")}, 호출 {c.get("calls")}, '
+          f'VLM 필요 트랙 {len(need)} 중 판단 {sum(t.get("vlm_latency_s") is not None for t in need)}, '
+          f'3프레임 이상 {len(n3)} 중 판단 {len(j3)} ({len(j3) / max(len(n3), 1):.1%}) [서버 재생 예상 15.5%]')
+PY
+[ -f "$R/e4/failed.txt" ] && { echo "--- E4 실패 ---"; cat "$R/e4/failed.txt"; }
+[ -f "$R/vlm52/failed.txt" ] && { echo "--- VLM 실패 ---"; cat "$R/vlm52/failed.txt"; }
+tail -6 "$R"/run_state_*.txt 2>/dev/null | tail -12; vcgencmd get_throttled 2>/dev/null || true; vcgencmd measure_temp 2>/dev/null || true
+tar czf ~/pi_logs_repro_1107.tar.gz -C ~/ondevice_kit "$R" 2>/dev/null
+ls -la ~/pi_logs_repro_1107.tar.gz
+echo "끝 $(date '+%F %T')"

@@ -1,0 +1,19 @@
+{
+ "runs": "logs/baseline_1031_1721/vlm_q4_k_m_det_224.jsonl",
+ "n": 18,
+ "skipped": 2,
+ "T_s": {
+  "mean": 16.09,
+  "p50": 16.08,
+  "p95": 16.47,
+  "max": 16.52
+ },
+ "prompt_ms_p50": 15437.0,
+ "prompt_tokens_p50": 218,
+ "predicted_ms_p50": 557.1,
+ "N_max_per_min": {
+  "by_p50": 3.73,
+  "by_p95": 3.64
+ },
+ "valid_answers": 18
+}

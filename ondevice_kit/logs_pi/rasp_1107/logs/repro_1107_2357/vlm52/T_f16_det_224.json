@@ -1,0 +1,19 @@
+{
+ "runs": "logs/repro_1107_2357/vlm52/vlm_f16_det_224.jsonl",
+ "n": 50,
+ "skipped": 2,
+ "T_s": {
+  "mean": 24.18,
+  "p50": 24.29,
+  "p95": 24.54,
+  "max": 24.59
+ },
+ "prompt_ms_p50": 23184.1,
+ "prompt_tokens_p50": 218,
+ "predicted_ms_p50": 1084.8,
+ "N_max_per_min": {
+  "by_p50": 2.47,
+  "by_p95": 2.44
+ },
+ "valid_answers": 50
+}

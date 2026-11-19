@@ -1,0 +1,41 @@
+{
+ "samples": 10008,
+ "duration_s": 1009.1,
+ "cgroup": null,
+ "procs": {
+  "431306": {
+   "cmd": "python scripts/40_mem_monitor.py --match llama-server,44_e4_run,41_det_bench --hz 10 --out logs/e4_1101_1605/mem_cas_q8_0_t2.jsonl",
+   "max_VmHWM_mb": 13.1,
+   "max_VmRSS_mb": 13.1,
+   "max_RssAnon_mb": 6.8,
+   "max_RssFile_mb": 6.3,
+   "max_VmSwap_mb": 0.4
+  },
+  "435641": {
+   "cmd": "~/llama.cpp/build/bin/llama-server -m scripts/../outputs/vlm_models/model-Q8_0.gguf --mmproj scripts/../outputs/vlm_models/mmproj-F16.gguf --ctx-size 4",
+   "max_VmHWM_mb": 4198.4,
+   "max_VmRSS_mb": 4198.4,
+   "max_RssAnon_mb": 4183.4,
+   "max_RssFile_mb": 15.1,
+   "max_VmSwap_mb": 581.7
+  },
+  "435929": {
+   "cmd": "python scripts/44_e4_run.py --clip ~/mods_e4/clips/kope101-00020790-00022680.jsonl ~/mods_e4/clips/kope104-00057660-00058480.jsonl ~/",
+   "max_VmHWM_mb": 272.9,
+   "max_VmRSS_mb": 272.9,
+   "max_RssAnon_mb": 213.1,
+   "max_RssFile_mb": 60.2,
+   "max_VmSwap_mb": 8.3
+  }
+ },
+ "cgroup_peak_mb": null,
+ "sum_rss_peak_mb_sampled": 4463.6,
+ "mem_available_min_mb": 2234.5,
+ "swap_used_max_mb": 1045.1,
+ "pgmajfault_total": 1070,
+ "temp_max_c": 55.4,
+ "throttled_seen": [
+  "0x50000",
+  "0x50005"
+ ]
+}

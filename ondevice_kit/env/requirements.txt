@@ -1,0 +1,17 @@
+# 서버(학습·내보내기·VLM 평가)용. torch 는 서버 CUDA 버전에 맞춰 먼저 설치한다(setup_env.sh 참고).
+# 2026-11-01: 보고서 수치를 낸 실제 환경(anaconda base, Python 3.11.7, torch 2.12.1+cu126) 판으로 고정했다.
+#   10/20 계획판(ultralytics 8.3.40, onnxruntime 1.19.2, Python 3.10, torch 2.3.1)으로는 실제로 돌리지 않았다.
+# numpy 는 2 로 올리지 않는다(pip 가 numpy 2 를 끌어오면 이 환경의 pandas 가 깨졌다, 10/29).
+ultralytics==8.4.115
+onnx==1.23.2
+onnxruntime==1.31.1
+onnxslim==0.1.98
+opencv-python-headless==4.10.0.84
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.11.4
+matplotlib==3.8.0
+pyyaml==6.0.2
+requests==2.31.0
+pillow==10.2.0
+huggingface_hub==1.22.0

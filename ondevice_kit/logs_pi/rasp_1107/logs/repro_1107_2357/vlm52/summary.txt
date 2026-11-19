@@ -1,0 +1,11 @@
+VLM F16 단독(참고): 결과 없음(실패. failed.txt·server_f16.log 확인)
+VLM F16 + 탐지기 동시(Pi 기준선 B, 원본): 결과 없음(실패. failed.txt·server_f16_det.log 확인)
+VLM Q8_0 + 탐지기 동시(제안 후보 1): 결과 없음(실패. failed.txt·server_q8_0_det.log 확인)
+VLM Q4_K_M + 탐지기 동시(제안 후보 2): 결과 없음(실패. failed.txt·server_q4_k_m_det.log 확인)
+VLM Q4_K_M + 탐지기 동시, crop 224²: 결과 없음(실패. failed.txt·server_q4_k_m_det_224.log 확인)
+VLM F16 + 탐지기 동시, crop 224²(10/31 추가): T p50 24.29 s, p95 24.54 s → N ≤ 2.47회/분(p50), 2.44회/분(p95), 유효 답 50/50
+  서버 BF16 답과 일치 52/52 (같은 crop, T3)
+  메모리: 프로세스별 VmHWM {'llama-server': 4524.8, 'python': 443.8} MB, 합계(cgroup) None MB, 샘플 합계 최대 4968.6 MB, 스왑 최대 328.5 MB, 주요 페이지 폴트 380, 최고 온도 61.5 °C, 스로틀링 ['0x50000', '0x50005']
+VLM Q8_0 + 탐지기 동시, crop 224²(10/31 추가): T p50 16.23 s, p95 16.51 s → N ≤ 3.7회/분(p50), 3.63회/분(p95), 유효 답 50/50
+  서버 BF16 답과 일치 50/52 (같은 crop, T3)
+  메모리: 프로세스별 VmHWM {'llama-server': 3357.2, 'python': 438.1} MB, 합계(cgroup) None MB, 샘플 합계 최대 3795.3 MB, 스왑 최대 317.2 MB, 주요 페이지 폴트 23, 최고 온도 61.5 °C, 스로틀링 ['0x50000', '0x50005']

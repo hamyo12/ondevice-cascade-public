@@ -1,0 +1,27 @@
+{
+  "model": "yolo11n.pt",
+  "data": "datasets/ship3o_nobuoy_mix/dataset.yaml",
+  "args": {
+    "imgsz": 640,
+    "patience": 20,
+    "batch": 32,
+    "workers": 16,
+    "seed": 0,
+    "deterministic": true,
+    "device": "1",
+    "optimizer": "auto",
+    "cos_lr": false,
+    "scale": 0.3,
+    "mosaic": 1.0,
+    "close_mosaic": 10,
+    "fliplr": 0.5,
+    "flipud": 0.0
+  },
+  "epochs": 100,
+  "ultralytics": "8.4.115",
+  "torch": "2.12.1+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "python": "3.11.7",
+  "host": "oem-MD72-HB3-00"
+}

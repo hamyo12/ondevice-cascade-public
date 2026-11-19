@@ -1,0 +1,107 @@
+# 데이터 구성 (온디바이스 Cascade 실험, 개선안 2.1·2.3)
+# 경로는 실행 인자 --env-data 로 덮어쓸 수 있다. 이미지·라벨은 env_data 구조를 그대로 읽는다:
+#   {env_data}/{env}/{category}/images/{stem}.jpg, {env_data}/{env}/{category}/labels/{stem}.xml
+env_data: ../env_data          # 키트 폴더 기준 상대경로(절대경로도 된다)
+
+# 항구 구성. 개선안 2.3
+#   2026-10-26 정자항1만 학습하던 것(splits/v1_정자항만)을 바꿨다. 어망부표 장면이 train 5개뿐이라 test AP50 0.18,
+#   다른 항구에서 선박 AP50 이 0.87 → 0.42 로 떨어졌다(analysis/2026-10-26_탐지기1차).
+split_envs: [jeongja1, daecheon2]    # 항구마다 장면 단위로 train/val/test 를 나눈다
+train_only_envs: [yeosu5, jeju1]     # 전부 train
+other_envs: [yeosu7, yeosu8]         # 평가 전용(처음 보는 항구)
+drop_shared_clips: {yeosu5: yeosu8}  # 같은 영상을 나눠 가진 항구 짝: 앞 항구에서 뒤 항구와 clip_id 가 같은 프레임을 뺀다(env_data README "같은 프레임 여부")
+
+# 장면 단위 분할(학습/검증/테스트, 프레임 수 기준). 클립 = env + 날짜_클립번호(2026-10-26 장면 단위로 바꿈)
+#   같은 날 클립 번호 차이가 scene_gap 이하이면 이어지는 영상으로 보고 한 장면으로 묶는다(이웃 클립은 연속 장면, 입력정책 기록·개선안 2.3)
+#   stratify_class 가 있는 장면은 그 클래스 박스 수 기준으로 먼저 나누고, 나머지 장면은 날짜별로 프레임 수 기준으로 나눈다
+split:
+  ratios: [0.7, 0.1, 0.2]
+  seed: 0
+  scene_gap: 3
+  stratify_class: 어망부표
+
+# 탐지 클래스. 개선안 2.1 의 파일럿 후보 세 가지 중 하나를 고른다(1주차 결정).
+#   ship1  : (a) 선박 단일
+#   ship2  : (b) 선박·어망부표
+#   ship3  : 탐지대상 정의안 — 선박·어망부표·등대
+#   ship3o : (2026-10-27 결정, 설계현황 문서) 선박·어망부표·**기타 물체(기타부유물+부표+등대 → other_obj)**. 배포용.
+#            1차 모델(ship2)이 미지 물체에 박스를 거의 내지 않았다(test 600프레임의 미지 20개 중 0개, conf ≥ 0.01). 후보가 없으면 호출 조건을
+#            아무리 바꿔도 VLM 이 미지 물체를 볼 수 없다. 탐지기는 "뭔가 있다"(other_obj)까지만 맡고 이름은 VLM 이 붙인다.
+#            등대를 따로 두는 4클래스(ship4)도 검토했으나 단순한 3클래스로 정했다. 등대는 호출 후보가 되지만 추적(트랙당 1회)으로 비용을 막는다.
+#   ship3o_nobuoy : 확인용(11n 하나). ship3o 에서 부표를 빼고 학습해 "처음 보는 종류"(여수항8 부표 681개)에 박스가 나오는 비율을 잰다.
+#   ship4 / ship4_nobuoy : 등대를 따로 둔 안(검토용, 쓰지 않음).
+# 학습 클래스가 아닌 객체는 라벨에서 빠져 배경이 된다(미지 객체). tiles.exclude_unknown 이 그 타일을 train·val 에서 뺀다.
+# 환경변수 CLASS_MODE 로 아래 class_mode 를 덮어쓸 수 있다(common.load_yaml). 돌고 있는 ship2 학습·평가를 건드리지 않고 다른 모드의 타일을 만들 때 쓴다.
+class_mode: ship3o               # 2026-10-29 기본값을 ship3o 로 바꿈(ship2 평가 끝, analysis/2026-10-29_E1E3_ship3o). 10/26 ship2 → 10/27 ship3o 결정. ship2 재현은 CLASS_MODE=ship2
+class_modes:
+  ship1: {선박: 0}
+  ship2: {선박: 0, 어망부표: 1}
+  ship3: {선박: 0, 어망부표: 1, 등대: 2}
+  ship3o: {선박: 0, 어망부표: 1, 기타부유물: 2, 부표: 2, 등대: 2}
+  ship3o_nobuoy: {선박: 0, 어망부표: 1, 기타부유물: 2, 등대: 2}
+  ship4: {선박: 0, 어망부표: 1, 기타부유물: 2, 부표: 2, 등대: 3}
+  ship4_nobuoy: {선박: 0, 어망부표: 1, 기타부유물: 2, 등대: 3}
+class_names:
+  ship1: [vessel]
+  ship2: [vessel, net_float]
+  ship3: [vessel, net_float, lighthouse]
+  ship3o: [vessel, net_float, other_obj]
+  ship3o_nobuoy: [vessel, net_float, other_obj]
+  ship4: [vessel, net_float, other_obj, lighthouse]
+  ship4_nobuoy: [vessel, net_float, other_obj, lighthouse]
+# held-out(의미 판단 채점, 개선안 2.4·6.5, 2026-10-27): 탐지기가 "이름을 붙이지 않는" AI-Hub 클래스. 26_make_cand_crops.py·34_trigger_sim.py 가 읽는다.
+#   other_obj 는 이름이 아니다(unnamed_classes). 불리지 않은 채 other_obj 로 끝난 정답은 시스템 채점에서 오답이라, held-out 점수는 VLM 몫만 남는다.
+held_out:
+  ship1: [어망부표, 부표, 등대, 기타부유물]
+  ship2: [부표, 등대, 기타부유물]
+  ship3: [부표, 기타부유물]
+  ship3o: [부표, 등대, 기타부유물]
+  ship3o_nobuoy: [부표, 등대, 기타부유물]
+  ship4: [부표, 기타부유물]
+  ship4_nobuoy: [부표, 기타부유물]
+unnamed_classes: [other_obj]
+
+# 타일 (개선안 2.1: 수평선을 따라 640 타일 6장 + 근거리 타일 1장 + 전체 타일 1장)
+tiles:
+  size: 640
+  n_band: 6                 # 4K 폭 3840 / 640
+  band_offset: 160          # 수평선 타일 세로 중심 = 수평선 + 160 px(아래가 +) → 수평선 −160 … +480. 0 이면 이전 배치(±320)
+  near:                     # 근거리 타일: 수평선 타일 아래 ~ 프레임 바닥을 줄여 가로 조각으로 자르고 위아래로 쌓아 한 장으로 넣는다
+    enabled: true
+    max_scale: 0.3          # 최대 축소 배율. 3840 → 1152 이면 640 조각 2개가 128 px 겹친다. 한 장에 안 들어가면 더 줄인다
+    overlap_px: 64          # 수평선 타일과 근거리 타일이 세로로 겹치는 폭(원본 px)
+    gap_px: 8               # 쌓은 조각 사이 회색 줄(타일 px)
+    min_region_px: 160      # 수평선 타일 아래 남은 높이가 이보다 작으면(1080p 등) 만들지 않는다
+  full_frame: true          # 전체 프레임을 긴 변 640 으로 줄인 1장(640×360). 화면을 크게 차지하는 근거리 선박용
+  horizon_gate: 0.4         # 수평선 inlier 가 이보다 낮으면 manifest 에 low_conf 로 표시(타일은 그대로 만든다)
+  min_visible: 0.3          # 타일에 잘린 박스는 원래 면적의 이 비율 이상 보일 때만 라벨로 남긴다
+  min_box_px: 2             # 잘린 뒤 가로·세로가 이보다 작으면 버린다
+  neg_keep:                 # 객체 없는 수평선 타일을 남길 확률(용량 절약). 전체 축소 타일은 항상 남긴다
+    train: 0.2
+    val: 1.0                # 실제 분포에서 호출 임계값을 정하려고 모두 남긴다(2026-10-26)
+    test: 1.0
+  exclude_unknown:          # 학습 외 클래스가 min_visible 이상 보이는 타일은 이 split 에서 만들지 않는다(배경으로 학습되지 않게)
+    sets: [train, val]
+    min_visible: 0.3
+  jpeg_quality: 95
+
+# 프레임 단위 탐지 후처리 (framedet.py, 24_detect_frames.py). 입력 8장의 박스를 원본 좌표로 모아 합친다(제안, 2026-10-26)
+detect:
+  conf_min: 0.01            # 저장할 최저 신뢰도(최고 클래스 점수). 호출 조건 재생에 낮은 점수 박스도 필요하다
+  nms_iou: 0.7              # 입력마다 클래스 구분 없는 NMS(Ultralytics 기본값)
+  merge_iou: 0.5            # 입력 사이 합치기: IoU 이상이거나
+  merge_ios: 0.7            #   작은 박스 기준 겹침 이상이면 한 물체로 본다. 입력 경계에 잘린 박스는 맞닿기만 해도 합친다
+  max_det: 300              # 입력 한 장의 최대 박스 수
+
+# VLM 평가 crop (개선안 2.2·2.4, E2)
+crops:
+  size: 448                 # Qwen3.5 이미지 토큰 = H·W/1024 → 196
+  context: 3.0              # crop 한 변 = max(박스 가로, 세로) × context
+  min_side: 64              # crop 한 변 하한(원본 px)
+  size_bins: [16, 32, 64, 128]   # 박스 높이 구간 경계(px)
+  per_class_bin_cap: 150    # 클래스 × 높이 구간마다 최대 crop 수
+  n_background: 300         # 수평선 타일 영역의 객체 없는 무작위 crop(“없음” 범주 확인용)
+  seed: 0
+  small:                    # (2026-10-27 제안) 작은 박스는 224²(이미지 토큰 49, 448² 의 1/4)로 보내 호출 1회 시간 T 를 줄인다. 호출 수 N 을 올리는 실제 수단.
+    size: 224               #   E2 에서 32_vlm_run.py --img-size 224 로 같은 crop 을 448² 과 크기 구간별로 비교한 뒤 max_box_h 를 정한다
+    max_box_h: 32

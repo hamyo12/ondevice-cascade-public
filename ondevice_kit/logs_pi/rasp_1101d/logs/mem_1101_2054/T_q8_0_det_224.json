@@ -1,0 +1,19 @@
+{
+ "runs": "logs/mem_1101_2054/vlm_q8_0_det_224.jsonl",
+ "n": 50,
+ "skipped": 2,
+ "T_s": {
+  "mean": 15.58,
+  "p50": 15.58,
+  "p95": 15.95,
+  "max": 16.14
+ },
+ "prompt_ms_p50": 14767.5,
+ "prompt_tokens_p50": 218,
+ "predicted_ms_p50": 800.7,
+ "N_max_per_min": {
+  "by_p50": 3.85,
+  "by_p95": 3.76
+ },
+ "valid_answers": 50
+}

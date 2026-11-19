@@ -1,0 +1,8 @@
+date: 2026-10-27T17:03:41+09:00
+llama.cpp: 620d2225cc436ab0b001e3200e590e3b286ef9ab
+hf_repo: unsloth/Qwen3.5-2B-GGUF (BF16: Qwen3.5-2B-BF16.gguf, mmproj: mmproj-F16.gguf; F16·Q8_0·Q4_K_M 은 llama-quantize 로 생성, imatrix 없음)
+dc11be2ca4519954a3e4b013ef59497b5522209987d67891851113eda89619f1  outputs/vlm_models/Qwen3.5-2B-BF16.gguf
+7035e9cb8d7c6a9681d07eef9a364783e86ea4cd73faab2eabb4f43a101830c7  outputs/vlm_models/mmproj-F16.gguf
+575eddc35774ca9ea250541bb7ba4c639e2502941ea6826b52208483b0a42788  outputs/vlm_models/model-F16.gguf
+284065f8acaec712709728ad508d7c82a3125b5154df44f4c2ce8911eaa08d16  outputs/vlm_models/model-Q8_0.gguf
+ff6728ebe9442f5759b6b740f6daf8c3eee5a070303359d680033f6e597a2b2d  outputs/vlm_models/model-Q4_K_M.gguf

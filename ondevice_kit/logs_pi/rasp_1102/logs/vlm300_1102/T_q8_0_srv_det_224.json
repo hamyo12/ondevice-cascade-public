@@ -1,0 +1,19 @@
+{
+ "runs": "logs/vlm300_1102/vlm_q8_0_srv_det_224.jsonl",
+ "n": 300,
+ "skipped": 2,
+ "T_s": {
+  "mean": 16.69,
+  "p50": 16.7,
+  "p95": 17.07,
+  "max": 17.2
+ },
+ "prompt_ms_p50": 15905.1,
+ "prompt_tokens_p50": 218,
+ "predicted_ms_p50": 781.0,
+ "N_max_per_min": {
+  "by_p50": 3.59,
+  "by_p95": 3.51
+ },
+ "valid_answers": 300
+}

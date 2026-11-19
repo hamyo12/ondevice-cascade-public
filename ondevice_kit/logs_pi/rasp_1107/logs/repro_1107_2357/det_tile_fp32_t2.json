@@ -1,0 +1,35 @@
+{
+ "config": {
+  "model": "yolo11n.onnx",
+  "model_sha256": "50fd27184eb1c3aa",
+  "onnxruntime": "1.31.1",
+  "providers": [
+   "CPUExecutionProvider"
+  ],
+  "threads": 2,
+  "spin": false,
+  "mode": "tile",
+  "loop_s": 0,
+  "horizon": "stored",
+  "tiles_cfg": {
+   "band_offset": 160,
+   "near": true
+  }
+ },
+ "prep_ms": {
+  "n": 100,
+  "mean": 2.19,
+  "p50": 2.29,
+  "p95": 2.38,
+  "p99": 2.64,
+  "max": 3.23
+ },
+ "infer_ms": {
+  "n": 100,
+  "mean": 182.68,
+  "p50": 181.49,
+  "p95": 191.04,
+  "p99": 211.27,
+  "max": 211.59
+ }
+}

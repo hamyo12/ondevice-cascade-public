@@ -1,0 +1,2677 @@
+{
+ "cands": "vlm_cand/ship2_mix_yolo11n_test",
+ "vlm": "out_bf16_T3_224.jsonl",
+ "class_mode": "ship2",
+ "held_out": [
+  "부표",
+  "등대",
+  "기타부유물"
+ ],
+ "frames": 10866,
+ "candidates": 21318,
+ "cand_per_frame": 1.962,
+ "gt": 15230,
+ "held_out_gt": 431,
+ "det_conf": 0.25,
+ "budget": {
+  "fps": 1.0,
+  "calls_per_min": 2
+ },
+ "horizon_term": true,
+ "never": {
+  "calls": 0,
+  "calls_per_frame": 0.0,
+  "calls_per_min": 0.0,
+  "call_frac": 0.0,
+  "unk_miss": 1.0,
+  "unk_no_cand": 0.6844547563805105,
+  "unk_not_called": 0.31554524361948955,
+  "unk_vlm_none": 0.0,
+  "unk_hold": 0.0,
+  "unk_vlm_wrong": 0.0,
+  "sys_acc": 0.9055810899540381,
+  "sys_acc_unk": 0.0,
+  "bg_filter": NaN
+ },
+ "always": {
+  "calls": 21318,
+  "calls_per_frame": 1.9618995030369961,
+  "calls_per_min": 117.71397018221977,
+  "call_frac": 1.0,
+  "unk_miss": 0.691415313225058,
+  "unk_no_cand": 0.6844547563805105,
+  "unk_not_called": 0.0,
+  "unk_vlm_none": 0.0069605568445475635,
+  "unk_hold": 0.002320185614849188,
+  "unk_vlm_wrong": 0.07424593967517401,
+  "sys_acc": 0.9081418253447143,
+  "sys_acc_unk": 0.23201856148491878,
+  "bg_filter": 0.1749141876430206
+ },
+ "targets": {
+  "0.1/frame": {
+   "k": 1087,
+   "calls_per_frame": 0.1,
+   "gates": {
+    "conf": {
+     "calls": 1087,
+     "calls_per_frame": 0.1000368120743604,
+     "calls_per_min": 6.002208724461624,
+     "call_frac": 0.05098977389999062,
+     "unk_miss": 0.9837587006960556,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.29930394431554525,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0,
+     "sys_acc": 0.9078791858174655,
+     "sys_acc_unk": 0.016241299303944315,
+     "bg_filter": 0.2529411764705882,
+     "ci": {
+      "unk_miss": [
+       0.9643,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0151,
+       0.0142
+      ],
+      "sys_acc": [
+       0.8752,
+       0.9427
+      ],
+      "sys_acc_minus_random": [
+       0.0009,
+       0.0035
+      ]
+     }
+    },
+    "entropy": {
+     "calls": 1087,
+     "calls_per_frame": 0.1000368120743604,
+     "calls_per_min": 6.002208724461624,
+     "call_frac": 0.05098977389999062,
+     "unk_miss": 0.839907192575406,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.15081206496519722,
+     "unk_vlm_none": 0.004640371229698376,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.02088167053364269,
+     "sys_acc": 0.9106369008535785,
+     "sys_acc_unk": 0.13921113689095127,
+     "bg_filter": 0.23337222870478413,
+     "ci": {
+      "unk_miss": [
+       0.6931,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.2813,
+       0.0
+      ],
+      "sys_acc": [
+       0.8798,
+       0.9429
+      ],
+      "sys_acc_minus_random": [
+       0.0002,
+       0.0103
+      ]
+     }
+    },
+    "class": {
+     "calls": 1087,
+     "calls_per_frame": 0.1000368120743604,
+     "calls_per_min": 6.002208724461624,
+     "call_frac": 0.05098977389999062,
+     "unk_miss": 0.839907192575406,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.15081206496519722,
+     "unk_vlm_none": 0.004640371229698376,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.02088167053364269,
+     "sys_acc": 0.9106369008535785,
+     "sys_acc_unk": 0.13921113689095127,
+     "bg_filter": 0.23337222870478413,
+     "ci": {
+      "unk_miss": [
+       0.6931,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.2813,
+       0.0
+      ],
+      "sys_acc": [
+       0.8798,
+       0.9429
+      ],
+      "sys_acc_minus_random": [
+       0.0002,
+       0.0103
+      ]
+     }
+    },
+    "conf+hz": {
+     "calls": 1087,
+     "calls_per_frame": 0.1000368120743604,
+     "calls_per_min": 6.002208724461624,
+     "call_frac": 0.05098977389999062,
+     "unk_miss": 0.9837587006960556,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.29930394431554525,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.009280742459396751,
+     "sys_acc": 0.9082731451083388,
+     "sys_acc_unk": 0.004640371229698376,
+     "bg_filter": 0.32661290322580644,
+     "ci": {
+      "unk_miss": [
+       0.9429,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0422,
+       0.0241
+      ],
+      "sys_acc": [
+       0.8759,
+       0.9428
+      ],
+      "sys_acc_minus_random": [
+       0.0009,
+       0.0044
+      ]
+     }
+    },
+    "entropy+hz": {
+     "calls": 1087,
+     "calls_per_frame": 0.1000368120743604,
+     "calls_per_min": 6.002208724461624,
+     "call_frac": 0.05098977389999062,
+     "unk_miss": 0.8352668213457076,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.14385150812064965,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.027842227378190254,
+     "sys_acc": 0.9103086014445174,
+     "sys_acc_unk": 0.1345707656612529,
+     "bg_filter": 0.2431791221826809,
+     "ci": {
+      "unk_miss": [
+       0.684,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.2877,
+       0.0
+      ],
+      "sys_acc": [
+       0.8795,
+       0.9426
+      ],
+      "sys_acc_minus_random": [
+       0.0,
+       0.0098
+      ]
+     }
+    },
+    "class+hz": {
+     "calls": 1087,
+     "calls_per_frame": 0.1000368120743604,
+     "calls_per_min": 6.002208724461624,
+     "call_frac": 0.05098977389999062,
+     "unk_miss": 0.8352668213457076,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.14385150812064965,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.027842227378190254,
+     "sys_acc": 0.9103086014445174,
+     "sys_acc_unk": 0.1345707656612529,
+     "bg_filter": 0.2431791221826809,
+     "ci": {
+      "unk_miss": [
+       0.684,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.2877,
+       0.0
+      ],
+      "sys_acc": [
+       0.8795,
+       0.9426
+      ],
+      "sys_acc_minus_random": [
+       0.0,
+       0.0098
+      ]
+     }
+    },
+    "energy": {
+     "calls": 1087,
+     "calls_per_frame": 0.1000368120743604,
+     "calls_per_min": 6.002208724461624,
+     "call_frac": 0.05098977389999062,
+     "unk_miss": 0.9837587006960556,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.29930394431554525,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0,
+     "sys_acc": 0.9079448456992777,
+     "sys_acc_unk": 0.016241299303944315,
+     "bg_filter": 0.25318940137389595,
+     "ci": {
+      "unk_miss": [
+       0.9643,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0151,
+       0.0142
+      ],
+      "sys_acc": [
+       0.8752,
+       0.9427
+      ],
+      "sys_acc_minus_random": [
+       0.001,
+       0.0035
+      ]
+     }
+    },
+    "size": {
+     "calls": 1087,
+     "calls_per_frame": 0.1000368120743604,
+     "calls_per_min": 6.002208724461624,
+     "call_frac": 0.05098977389999062,
+     "unk_miss": 1.0,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.31554524361948955,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0,
+     "sys_acc": 0.9049901510177282,
+     "sys_acc_unk": 0.0,
+     "bg_filter": 0.4461538461538462,
+     "ci": {
+      "unk_miss": [
+       1.0,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       0.0,
+       0.0288
+      ],
+      "sys_acc": [
+       0.8716,
+       0.9405
+      ],
+      "sys_acc_minus_random": [
+       -0.0018,
+       0.0004
+      ]
+     }
+    },
+    "oracle": {
+     "calls": 1087,
+     "calls_per_frame": 0.1000368120743604,
+     "calls_per_min": 6.002208724461624,
+     "call_frac": 0.05098977389999062,
+     "unk_miss": 0.691415313225058,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.0,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.07424593967517401,
+     "sys_acc": 0.9265922521339461,
+     "sys_acc_unk": 0.23201856148491878,
+     "bg_filter": 0.178752107925801,
+     "ci": {
+      "unk_miss": [
+       0.5021,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.4691,
+       0.0
+      ],
+      "sys_acc": [
+       0.8963,
+       0.9567
+      ],
+      "sys_acc_minus_random": [
+       0.0121,
+       0.0296
+      ]
+     }
+    },
+    "random": {
+     "calls": 1087,
+     "calls_per_frame": 0.1000368120743604,
+     "calls_per_min": 6.002208724461624,
+     "call_frac": 0.05098977389999062,
+     "unk_miss": 0.9814385150812065,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.29698375870069604,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0069605568445475635,
+     "sys_acc": 0.9057124097176625,
+     "sys_acc_unk": 0.01160092807424594,
+     "bg_filter": 0.1893491124260355,
+     "ci": {
+      "unk_miss": [
+       0.9712,
+       1.0
+      ],
+      "sys_acc": [
+       0.8728,
+       0.9408
+      ]
+     }
+    }
+   }
+  },
+  "0.25/frame": {
+   "k": 2716,
+   "calls_per_frame": 0.25,
+   "gates": {
+    "conf": {
+     "calls": 2716,
+     "calls_per_frame": 0.2499539849070495,
+     "calls_per_min": 14.997239094422971,
+     "call_frac": 0.1274040716765175,
+     "unk_miss": 0.9535962877030162,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.2691415313225058,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.002320185614849188,
+     "sys_acc": 0.9128036769533815,
+     "sys_acc_unk": 0.04176334106728538,
+     "bg_filter": 0.24122979897516753,
+     "ci": {
+      "unk_miss": [
+       0.9259,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0107,
+       0.0
+      ],
+      "sys_acc": [
+       0.8811,
+       0.9462
+      ],
+      "sys_acc_minus_random": [
+       0.0048,
+       0.011
+      ]
+     }
+    },
+    "entropy": {
+     "calls": 2716,
+     "calls_per_frame": 0.2499539849070495,
+     "calls_per_min": 14.997239094422971,
+     "call_frac": 0.1274040716765175,
+     "unk_miss": 0.7726218097447796,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.08120649651972157,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.04640371229698376,
+     "sys_acc": 0.9111621799080761,
+     "sys_acc_unk": 0.17865429234338748,
+     "bg_filter": 0.1796042617960426,
+     "ci": {
+      "unk_miss": [
+       0.6132,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.3255,
+       0.0
+      ],
+      "sys_acc": [
+       0.879,
+       0.9438
+      ],
+      "sys_acc_minus_random": [
+       0.0011,
+       0.0117
+      ]
+     }
+    },
+    "class": {
+     "calls": 2716,
+     "calls_per_frame": 0.2499539849070495,
+     "calls_per_min": 14.997239094422971,
+     "call_frac": 0.1274040716765175,
+     "unk_miss": 0.7726218097447796,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.08120649651972157,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.04640371229698376,
+     "sys_acc": 0.9111621799080761,
+     "sys_acc_unk": 0.17865429234338748,
+     "bg_filter": 0.1796042617960426,
+     "ci": {
+      "unk_miss": [
+       0.6132,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.3255,
+       0.0
+      ],
+      "sys_acc": [
+       0.879,
+       0.9438
+      ],
+      "sys_acc_minus_random": [
+       0.0011,
+       0.0117
+      ]
+     }
+    },
+    "conf+hz": {
+     "calls": 2716,
+     "calls_per_frame": 0.2499539849070495,
+     "calls_per_min": 14.997239094422971,
+     "call_frac": 0.1274040716765175,
+     "unk_miss": 0.9489559164733179,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.26450116009280744,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.009280742459396751,
+     "sys_acc": 0.9131319763624426,
+     "sys_acc_unk": 0.03944315545243619,
+     "bg_filter": 0.2533810660302307,
+     "ci": {
+      "unk_miss": [
+       0.9187,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0414,
+       0.0075
+      ],
+      "sys_acc": [
+       0.8816,
+       0.9465
+      ],
+      "sys_acc_minus_random": [
+       0.0051,
+       0.0116
+      ]
+     }
+    },
+    "entropy+hz": {
+     "calls": 2716,
+     "calls_per_frame": 0.2499539849070495,
+     "calls_per_min": 14.997239094422971,
+     "call_frac": 0.1274040716765175,
+     "unk_miss": 0.7726218097447796,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.08120649651972157,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.04640371229698376,
+     "sys_acc": 0.9109652002626395,
+     "sys_acc_unk": 0.17865429234338748,
+     "bg_filter": 0.18307692307692308,
+     "ci": {
+      "unk_miss": [
+       0.6132,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.3255,
+       0.0
+      ],
+      "sys_acc": [
+       0.8787,
+       0.9438
+      ],
+      "sys_acc_minus_random": [
+       0.0008,
+       0.0115
+      ]
+     }
+    },
+    "class+hz": {
+     "calls": 2716,
+     "calls_per_frame": 0.2499539849070495,
+     "calls_per_min": 14.997239094422971,
+     "call_frac": 0.1274040716765175,
+     "unk_miss": 0.7726218097447796,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.08120649651972157,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.04640371229698376,
+     "sys_acc": 0.9109652002626395,
+     "sys_acc_unk": 0.17865429234338748,
+     "bg_filter": 0.18307692307692308,
+     "ci": {
+      "unk_miss": [
+       0.6132,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.3255,
+       0.0
+      ],
+      "sys_acc": [
+       0.8787,
+       0.9438
+      ],
+      "sys_acc_minus_random": [
+       0.0008,
+       0.0115
+      ]
+     }
+    },
+    "energy": {
+     "calls": 2716,
+     "calls_per_frame": 0.2499539849070495,
+     "calls_per_min": 14.997239094422971,
+     "call_frac": 0.1274040716765175,
+     "unk_miss": 0.9535962877030162,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.2691415313225058,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.002320185614849188,
+     "sys_acc": 0.9127380170715693,
+     "sys_acc_unk": 0.04176334106728538,
+     "bg_filter": 0.24074074074074073,
+     "ci": {
+      "unk_miss": [
+       0.9259,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0107,
+       0.0
+      ],
+      "sys_acc": [
+       0.881,
+       0.9462
+      ],
+      "sys_acc_minus_random": [
+       0.0047,
+       0.011
+      ]
+     }
+    },
+    "size": {
+     "calls": 2716,
+     "calls_per_frame": 0.2499539849070495,
+     "calls_per_min": 14.997239094422971,
+     "call_frac": 0.1274040716765175,
+     "unk_miss": 0.974477958236659,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.2853828306264501,
+     "unk_vlm_none": 0.004640371229698376,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.018561484918793503,
+     "sys_acc": 0.9034143138542351,
+     "sys_acc_unk": 0.004640371229698376,
+     "bg_filter": 0.3413333333333333,
+     "ci": {
+      "unk_miss": [
+       0.8857,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0857,
+       0.07
+      ],
+      "sys_acc": [
+       0.8691,
+       0.9395
+      ],
+      "sys_acc_minus_random": [
+       -0.0038,
+       0.0008
+      ]
+     }
+    },
+    "oracle": {
+     "calls": 2716,
+     "calls_per_frame": 0.2499539849070495,
+     "calls_per_min": 14.997239094422971,
+     "call_frac": 0.1274040716765175,
+     "unk_miss": 0.691415313225058,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.0,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.07424593967517401,
+     "sys_acc": 0.9265922521339461,
+     "sys_acc_unk": 0.23201856148491878,
+     "bg_filter": 0.17281728172817282,
+     "ci": {
+      "unk_miss": [
+       0.5021,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.4239,
+       0.0
+      ],
+      "sys_acc": [
+       0.8963,
+       0.9567
+      ],
+      "sys_acc_minus_random": [
+       0.013,
+       0.0304
+      ]
+     }
+    },
+    "random": {
+     "calls": 2716,
+     "calls_per_frame": 0.2499539849070495,
+     "calls_per_min": 14.997239094422971,
+     "call_frac": 0.1274040716765175,
+     "unk_miss": 0.9559164733178654,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.271461716937355,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.009280742459396751,
+     "sys_acc": 0.9049901510177282,
+     "sys_acc_unk": 0.03480278422273782,
+     "bg_filter": 0.18468468468468469,
+     "ci": {
+      "unk_miss": [
+       0.9259,
+       1.0
+      ],
+      "sys_acc": [
+       0.8713,
+       0.9399
+      ]
+     }
+    }
+   }
+  },
+  "0.5/frame": {
+   "k": 5433,
+   "calls_per_frame": 0.5,
+   "gates": {
+    "conf": {
+     "calls": 5433,
+     "calls_per_frame": 0.5,
+     "calls_per_min": 30.0,
+     "call_frac": 0.25485505206867437,
+     "unk_miss": 0.8584686774941995,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.1740139211136891,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.030162412993039442,
+     "sys_acc": 0.9214051214707814,
+     "sys_acc_unk": 0.10904872389791183,
+     "bg_filter": 0.21667012233049968,
+     "ci": {
+      "unk_miss": [
+       0.763,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0884,
+       0.0
+      ],
+      "sys_acc": [
+       0.8901,
+       0.9538
+      ],
+      "sys_acc_minus_random": [
+       0.0113,
+       0.022
+      ]
+     }
+    },
+    "entropy": {
+     "calls": 5433,
+     "calls_per_frame": 0.5,
+     "calls_per_min": 30.0,
+     "call_frac": 0.25485505206867437,
+     "unk_miss": 0.7192575406032483,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.027842227378190254,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.06264501160092807,
+     "sys_acc": 0.9081418253447143,
+     "sys_acc_unk": 0.21577726218097448,
+     "bg_filter": 0.1468128064609172,
+     "ci": {
+      "unk_miss": [
+       0.5514,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.3066,
+       0.0
+      ],
+      "sys_acc": [
+       0.8762,
+       0.94
+      ],
+      "sys_acc_minus_random": [
+       -0.0025,
+       0.008
+      ]
+     }
+    },
+    "class": {
+     "calls": 5433,
+     "calls_per_frame": 0.5,
+     "calls_per_min": 30.0,
+     "call_frac": 0.25485505206867437,
+     "unk_miss": 0.7192575406032483,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.027842227378190254,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.06264501160092807,
+     "sys_acc": 0.9081418253447143,
+     "sys_acc_unk": 0.21577726218097448,
+     "bg_filter": 0.1468128064609172,
+     "ci": {
+      "unk_miss": [
+       0.5514,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.3066,
+       0.0
+      ],
+      "sys_acc": [
+       0.8762,
+       0.94
+      ],
+      "sys_acc_minus_random": [
+       -0.0025,
+       0.008
+      ]
+     }
+    },
+    "conf+hz": {
+     "calls": 5433,
+     "calls_per_frame": 0.5,
+     "calls_per_min": 30.0,
+     "call_frac": 0.25485505206867437,
+     "unk_miss": 0.8491879350348028,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.16241299303944315,
+     "unk_vlm_none": 0.002320185614849188,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.037122969837587005,
+     "sys_acc": 0.920682862770847,
+     "sys_acc_unk": 0.11136890951276102,
+     "bg_filter": 0.21820839423679264,
+     "ci": {
+      "unk_miss": [
+       0.754,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.1151,
+       0.0
+      ],
+      "sys_acc": [
+       0.8891,
+       0.9533
+      ],
+      "sys_acc_minus_random": [
+       0.0108,
+       0.0208
+      ]
+     }
+    },
+    "entropy+hz": {
+     "calls": 5433,
+     "calls_per_frame": 0.5,
+     "calls_per_min": 30.0,
+     "call_frac": 0.25485505206867437,
+     "unk_miss": 0.7169373549883991,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.025522041763341066,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.06496519721577726,
+     "sys_acc": 0.9082731451083388,
+     "sys_acc_unk": 0.21577726218097448,
+     "bg_filter": 0.14977711738484398,
+     "ci": {
+      "unk_miss": [
+       0.5473,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.3113,
+       0.0
+      ],
+      "sys_acc": [
+       0.8761,
+       0.9402
+      ],
+      "sys_acc_minus_random": [
+       -0.0022,
+       0.008
+      ]
+     }
+    },
+    "class+hz": {
+     "calls": 5433,
+     "calls_per_frame": 0.5,
+     "calls_per_min": 30.0,
+     "call_frac": 0.25485505206867437,
+     "unk_miss": 0.7169373549883991,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.025522041763341066,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.06496519721577726,
+     "sys_acc": 0.9082731451083388,
+     "sys_acc_unk": 0.21577726218097448,
+     "bg_filter": 0.14977711738484398,
+     "ci": {
+      "unk_miss": [
+       0.5473,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.3113,
+       0.0
+      ],
+      "sys_acc": [
+       0.8761,
+       0.9402
+      ],
+      "sys_acc_minus_random": [
+       -0.0022,
+       0.008
+      ]
+     }
+    },
+    "energy": {
+     "calls": 5433,
+     "calls_per_frame": 0.5,
+     "calls_per_min": 30.0,
+     "call_frac": 0.25485505206867437,
+     "unk_miss": 0.8584686774941995,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.1740139211136891,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.030162412993039442,
+     "sys_acc": 0.9214051214707814,
+     "sys_acc_unk": 0.10904872389791183,
+     "bg_filter": 0.21667012233049968,
+     "ci": {
+      "unk_miss": [
+       0.763,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0884,
+       0.0
+      ],
+      "sys_acc": [
+       0.8901,
+       0.9538
+      ],
+      "sys_acc_minus_random": [
+       0.0113,
+       0.022
+      ]
+     }
+    },
+    "size": {
+     "calls": 5433,
+     "calls_per_frame": 0.5,
+     "calls_per_min": 30.0,
+     "call_frac": 0.25485505206867437,
+     "unk_miss": 0.8283062645011601,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.1368909512761021,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.030162412993039442,
+     "sys_acc": 0.9065003282994091,
+     "sys_acc_unk": 0.13921113689095127,
+     "bg_filter": 0.29417040358744395,
+     "ci": {
+      "unk_miss": [
+       0.6604,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.2264,
+       0.0976
+      ],
+      "sys_acc": [
+       0.8738,
+       0.9394
+      ],
+      "sys_acc_minus_random": [
+       -0.004,
+       0.006
+      ]
+     }
+    },
+    "oracle": {
+     "calls": 5433,
+     "calls_per_frame": 0.5,
+     "calls_per_min": 30.0,
+     "call_frac": 0.25485505206867437,
+     "unk_miss": 0.691415313225058,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.0,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.07424593967517401,
+     "sys_acc": 0.9265922521339461,
+     "sys_acc_unk": 0.23201856148491878,
+     "bg_filter": 0.1708847944928123,
+     "ci": {
+      "unk_miss": [
+       0.5021,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.3416,
+       0.0
+      ],
+      "sys_acc": [
+       0.8963,
+       0.9567
+      ],
+      "sys_acc_minus_random": [
+       0.0134,
+       0.0295
+      ]
+     }
+    },
+    "random": {
+     "calls": 5433,
+     "calls_per_frame": 0.5,
+     "calls_per_min": 30.0,
+     "call_frac": 0.25485505206867437,
+     "unk_miss": 0.9095127610208816,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.22273781902552203,
+     "unk_vlm_none": 0.002320185614849188,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.016241299303944315,
+     "sys_acc": 0.9053184504267893,
+     "sys_acc_unk": 0.07424593967517401,
+     "bg_filter": 0.18146503884572698,
+     "ci": {
+      "unk_miss": [
+       0.8436,
+       1.0
+      ],
+      "sys_acc": [
+       0.872,
+       0.94
+      ]
+     }
+    }
+   }
+  },
+  "1/frame": {
+   "k": 10866,
+   "calls_per_frame": 1.0,
+   "gates": {
+    "conf": {
+     "calls": 10866,
+     "calls_per_frame": 1.0,
+     "calls_per_min": 60.0,
+     "call_frac": 0.5097101041373487,
+     "unk_miss": 0.6960556844547564,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.004640371229698376,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.06960556844547564,
+     "sys_acc": 0.9136572554169402,
+     "sys_acc_unk": 0.23201856148491878,
+     "bg_filter": 0.18051236487487043,
+     "ci": {
+      "unk_miss": [
+       0.5062,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.2346,
+       0.0
+      ],
+      "sys_acc": [
+       0.8815,
+       0.9463
+      ],
+      "sys_acc_minus_random": [
+       0.0023,
+       0.0115
+      ]
+     }
+    },
+    "entropy": {
+     "calls": 10866,
+     "calls_per_frame": 1.0,
+     "calls_per_min": 60.0,
+     "call_frac": 0.5097101041373487,
+     "unk_miss": 0.7076566125290024,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.016241299303944315,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.06728538283062645,
+     "sys_acc": 0.9059750492449113,
+     "sys_acc_unk": 0.22273781902552203,
+     "bg_filter": 0.1664156626506024,
+     "ci": {
+      "unk_miss": [
+       0.5309,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.2101,
+       0.0
+      ],
+      "sys_acc": [
+       0.8735,
+       0.9378
+      ],
+      "sys_acc_minus_random": [
+       -0.006,
+       0.0037
+      ]
+     }
+    },
+    "class": {
+     "calls": 10866,
+     "calls_per_frame": 1.0,
+     "calls_per_min": 60.0,
+     "call_frac": 0.5097101041373487,
+     "unk_miss": 0.7076566125290024,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.016241299303944315,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.06728538283062645,
+     "sys_acc": 0.9059750492449113,
+     "sys_acc_unk": 0.22273781902552203,
+     "bg_filter": 0.1664156626506024,
+     "ci": {
+      "unk_miss": [
+       0.5309,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.2101,
+       0.0
+      ],
+      "sys_acc": [
+       0.8735,
+       0.9378
+      ],
+      "sys_acc_minus_random": [
+       -0.006,
+       0.0037
+      ]
+     }
+    },
+    "conf+hz": {
+     "calls": 10866,
+     "calls_per_frame": 1.0,
+     "calls_per_min": 60.0,
+     "call_frac": 0.5097101041373487,
+     "unk_miss": 0.6937354988399071,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.002320185614849188,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.07192575406032482,
+     "sys_acc": 0.9132632961260669,
+     "sys_acc_unk": 0.23201856148491878,
+     "bg_filter": 0.18140658013884697,
+     "ci": {
+      "unk_miss": [
+       0.5062,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.2346,
+       0.0
+      ],
+      "sys_acc": [
+       0.8812,
+       0.9459
+      ],
+      "sys_acc_minus_random": [
+       0.0019,
+       0.0111
+      ]
+     }
+    },
+    "entropy+hz": {
+     "calls": 10866,
+     "calls_per_frame": 1.0,
+     "calls_per_min": 60.0,
+     "call_frac": 0.5097101041373487,
+     "unk_miss": 0.7076566125290024,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.016241299303944315,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.06728538283062645,
+     "sys_acc": 0.9062376887721602,
+     "sys_acc_unk": 0.22273781902552203,
+     "bg_filter": 0.16719894796167575,
+     "ci": {
+      "unk_miss": [
+       0.5309,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.2101,
+       0.0
+      ],
+      "sys_acc": [
+       0.874,
+       0.9378
+      ],
+      "sys_acc_minus_random": [
+       -0.0058,
+       0.0039
+      ]
+     }
+    },
+    "class+hz": {
+     "calls": 10866,
+     "calls_per_frame": 1.0,
+     "calls_per_min": 60.0,
+     "call_frac": 0.5097101041373487,
+     "unk_miss": 0.7076566125290024,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.016241299303944315,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.06728538283062645,
+     "sys_acc": 0.9062376887721602,
+     "sys_acc_unk": 0.22273781902552203,
+     "bg_filter": 0.16719894796167575,
+     "ci": {
+      "unk_miss": [
+       0.5309,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.2101,
+       0.0
+      ],
+      "sys_acc": [
+       0.874,
+       0.9378
+      ],
+      "sys_acc_minus_random": [
+       -0.0058,
+       0.0039
+      ]
+     }
+    },
+    "energy": {
+     "calls": 10866,
+     "calls_per_frame": 1.0,
+     "calls_per_min": 60.0,
+     "call_frac": 0.5097101041373487,
+     "unk_miss": 0.6960556844547564,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.004640371229698376,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.06960556844547564,
+     "sys_acc": 0.9136572554169402,
+     "sys_acc_unk": 0.23201856148491878,
+     "bg_filter": 0.18051236487487043,
+     "ci": {
+      "unk_miss": [
+       0.5062,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.2346,
+       0.0
+      ],
+      "sys_acc": [
+       0.8815,
+       0.9463
+      ],
+      "sys_acc_minus_random": [
+       0.0023,
+       0.0115
+      ]
+     }
+    },
+    "size": {
+     "calls": 10866,
+     "calls_per_frame": 1.0,
+     "calls_per_min": 60.0,
+     "call_frac": 0.5097101041373487,
+     "unk_miss": 0.7146171693735499,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.02320185614849188,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.06960556844547564,
+     "sys_acc": 0.9074195666447801,
+     "sys_acc_unk": 0.21345707656612528,
+     "bg_filter": 0.2501240694789082,
+     "ci": {
+      "unk_miss": [
+       0.5432,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.1993,
+       0.0
+      ],
+      "sys_acc": [
+       0.8749,
+       0.9401
+      ],
+      "sys_acc_minus_random": [
+       -0.0031,
+       0.0037
+      ]
+     }
+    },
+    "oracle": {
+     "calls": 10866,
+     "calls_per_frame": 1.0,
+     "calls_per_min": 60.0,
+     "call_frac": 0.5097101041373487,
+     "unk_miss": 0.691415313225058,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.0,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.07424593967517401,
+     "sys_acc": 0.9224556795797768,
+     "sys_acc_unk": 0.23201856148491878,
+     "bg_filter": 0.1749141876430206,
+     "ci": {
+      "unk_miss": [
+       0.5021,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.2387,
+       0.0
+      ],
+      "sys_acc": [
+       0.8919,
+       0.9524
+      ],
+      "sys_acc_minus_random": [
+       0.01,
+       0.0223
+      ]
+     }
+    },
+    "random": {
+     "calls": 10866,
+     "calls_per_frame": 1.0,
+     "calls_per_min": 60.0,
+     "call_frac": 0.5097101041373487,
+     "unk_miss": 0.8352668213457076,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.14849187935034802,
+     "unk_vlm_none": 0.002320185614849188,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.037122969837587005,
+     "sys_acc": 0.9067629678266579,
+     "sys_acc_unk": 0.12761020881670534,
+     "bg_filter": 0.17387616624257846,
+     "ci": {
+      "unk_miss": [
+       0.7404,
+       1.0
+      ],
+      "sys_acc": [
+       0.8735,
+       0.9402
+      ]
+     }
+    }
+   }
+  },
+  "0.5/min": {
+   "k": 91,
+   "calls_per_frame": 0.008333333333333333,
+   "gates": {
+    "conf": {
+     "calls": 91,
+     "calls_per_frame": 0.008374746916988772,
+     "calls_per_min": 0.5024848150193263,
+     "call_frac": 0.004268693123182287,
+     "unk_miss": 0.9953596287703016,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.3109048723897912,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0,
+     "sys_acc": 0.9057780695994747,
+     "sys_acc_unk": 0.004640371229698376,
+     "bg_filter": 0.32558139534883723,
+     "ci": {
+      "unk_miss": [
+       0.9906,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0094,
+       0.0
+      ],
+      "sys_acc": [
+       0.8725,
+       0.9415
+      ],
+      "sys_acc_minus_random": [
+       -0.0001,
+       0.0006
+      ]
+     }
+    },
+    "entropy": {
+     "calls": 91,
+     "calls_per_frame": 0.008374746916988772,
+     "calls_per_min": 0.5024848150193263,
+     "call_frac": 0.004268693123182287,
+     "unk_miss": 0.9721577726218097,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.2877030162412993,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.004640371229698376,
+     "sys_acc": 0.9064346684175969,
+     "sys_acc_unk": 0.02320185614849188,
+     "bg_filter": 0.20833333333333334,
+     "ci": {
+      "unk_miss": [
+       0.9386,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0612,
+       0.0
+      ],
+      "sys_acc": [
+       0.8735,
+       0.9416
+      ],
+      "sys_acc_minus_random": [
+       0.0,
+       0.002
+      ]
+     }
+    },
+    "class": {
+     "calls": 91,
+     "calls_per_frame": 0.008374746916988772,
+     "calls_per_min": 0.5024848150193263,
+     "call_frac": 0.004268693123182287,
+     "unk_miss": 0.9721577726218097,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.2877030162412993,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.004640371229698376,
+     "sys_acc": 0.9064346684175969,
+     "sys_acc_unk": 0.02320185614849188,
+     "bg_filter": 0.20833333333333334,
+     "ci": {
+      "unk_miss": [
+       0.9386,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0612,
+       0.0
+      ],
+      "sys_acc": [
+       0.8735,
+       0.9416
+      ],
+      "sys_acc_minus_random": [
+       0.0,
+       0.002
+      ]
+     }
+    },
+    "conf+hz": {
+     "calls": 91,
+     "calls_per_frame": 0.008374746916988772,
+     "calls_per_min": 0.5024848150193263,
+     "call_frac": 0.004268693123182287,
+     "unk_miss": 1.0,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.31554524361948955,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0,
+     "sys_acc": 0.9056467498358503,
+     "sys_acc_unk": 0.0,
+     "bg_filter": 0.45348837209302323,
+     "ci": {
+      "unk_miss": [
+       1.0,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       0.0,
+       0.0
+      ],
+      "sys_acc": [
+       0.8721,
+       0.9415
+      ],
+      "sys_acc_minus_random": [
+       -0.0002,
+       0.0005
+      ]
+     }
+    },
+    "entropy+hz": {
+     "calls": 91,
+     "calls_per_frame": 0.008374746916988772,
+     "calls_per_min": 0.5024848150193263,
+     "call_frac": 0.004268693123182287,
+     "unk_miss": 0.9767981438515081,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.2923433874709977,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.004640371229698376,
+     "sys_acc": 0.9062376887721602,
+     "sys_acc_unk": 0.018561484918793503,
+     "bg_filter": 0.25675675675675674,
+     "ci": {
+      "unk_miss": [
+       0.9488,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.051,
+       0.0
+      ],
+      "sys_acc": [
+       0.8733,
+       0.9416
+      ],
+      "sys_acc_minus_random": [
+       -0.0001,
+       0.0016
+      ]
+     }
+    },
+    "class+hz": {
+     "calls": 91,
+     "calls_per_frame": 0.008374746916988772,
+     "calls_per_min": 0.5024848150193263,
+     "call_frac": 0.004268693123182287,
+     "unk_miss": 0.9767981438515081,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.2923433874709977,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.004640371229698376,
+     "sys_acc": 0.9062376887721602,
+     "sys_acc_unk": 0.018561484918793503,
+     "bg_filter": 0.25675675675675674,
+     "ci": {
+      "unk_miss": [
+       0.9488,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.051,
+       0.0
+      ],
+      "sys_acc": [
+       0.8733,
+       0.9416
+      ],
+      "sys_acc_minus_random": [
+       -0.0001,
+       0.0016
+      ]
+     }
+    },
+    "energy": {
+     "calls": 91,
+     "calls_per_frame": 0.008374746916988772,
+     "calls_per_min": 0.5024848150193263,
+     "call_frac": 0.004268693123182287,
+     "unk_miss": 0.9930394431554525,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.308584686774942,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0,
+     "sys_acc": 0.9058437294812869,
+     "sys_acc_unk": 0.0069605568445475635,
+     "bg_filter": 0.32941176470588235,
+     "ci": {
+      "unk_miss": [
+       0.9877,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0123,
+       0.0
+      ],
+      "sys_acc": [
+       0.8726,
+       0.9415
+      ],
+      "sys_acc_minus_random": [
+       -0.0001,
+       0.0007
+      ]
+     }
+    },
+    "size": {
+     "calls": 91,
+     "calls_per_frame": 0.008374746916988772,
+     "calls_per_min": 0.5024848150193263,
+     "call_frac": 0.004268693123182287,
+     "unk_miss": 1.0,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.31554524361948955,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0,
+     "sys_acc": 0.9055810899540381,
+     "sys_acc_unk": 0.0,
+     "bg_filter": 0.5405405405405406,
+     "ci": {
+      "unk_miss": [
+       1.0,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       0.0,
+       0.0
+      ],
+      "sys_acc": [
+       0.8721,
+       0.9415
+      ],
+      "sys_acc_minus_random": [
+       -0.0002,
+       0.0004
+      ]
+     }
+    },
+    "oracle": {
+     "calls": 91,
+     "calls_per_frame": 0.008374746916988772,
+     "calls_per_min": 0.5024848150193263,
+     "call_frac": 0.004268693123182287,
+     "unk_miss": 0.9396751740139211,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.2529002320185615,
+     "unk_vlm_none": 0.002320185614849188,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.009280742459396751,
+     "sys_acc": 0.9094550229809586,
+     "sys_acc_unk": 0.05104408352668213,
+     "bg_filter": NaN,
+     "ci": {
+      "unk_miss": [
+       0.9007,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0988,
+       0.0
+      ],
+      "sys_acc": [
+       0.8768,
+       0.9437
+      ],
+      "sys_acc_minus_random": [
+       0.0019,
+       0.0059
+      ]
+     }
+    },
+    "random": {
+     "calls": 91,
+     "calls_per_frame": 0.008374746916988772,
+     "calls_per_min": 0.5024848150193263,
+     "call_frac": 0.004268693123182287,
+     "unk_miss": 1.0,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.31554524361948955,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0,
+     "sys_acc": 0.9055154300722259,
+     "sys_acc_unk": 0.0,
+     "bg_filter": 0.16666666666666666,
+     "ci": {
+      "unk_miss": [
+       1.0,
+       1.0
+      ],
+      "sys_acc": [
+       0.8721,
+       0.9416
+      ]
+     }
+    }
+   }
+  },
+  "1/min": {
+   "k": 181,
+   "calls_per_frame": 0.016666666666666666,
+   "gates": {
+    "conf": {
+     "calls": 181,
+     "calls_per_frame": 0.01665746364807657,
+     "calls_per_min": 0.9994478188845941,
+     "call_frac": 0.008490477530725208,
+     "unk_miss": 0.9907192575406032,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.3062645011600928,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0,
+     "sys_acc": 0.9060407091267235,
+     "sys_acc_unk": 0.009280742459396751,
+     "bg_filter": 0.30409356725146197,
+     "ci": {
+      "unk_miss": [
+       0.9835,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0123,
+       0.0
+      ],
+      "sys_acc": [
+       0.8729,
+       0.9416
+      ],
+      "sys_acc_minus_random": [
+       0.0,
+       0.0008
+      ]
+     }
+    },
+    "entropy": {
+     "calls": 181,
+     "calls_per_frame": 0.01665746364807657,
+     "calls_per_min": 0.9994478188845941,
+     "call_frac": 0.008490477530725208,
+     "unk_miss": 0.9582366589327146,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.2737819025522042,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.004640371229698376,
+     "sys_acc": 0.9066973079448457,
+     "sys_acc_unk": 0.037122969837587005,
+     "bg_filter": 0.26,
+     "ci": {
+      "unk_miss": [
+       0.9079,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0867,
+       0.0
+      ],
+      "sys_acc": [
+       0.8741,
+       0.9416
+      ],
+      "sys_acc_minus_random": [
+       -0.0001,
+       0.0027
+      ]
+     }
+    },
+    "class": {
+     "calls": 181,
+     "calls_per_frame": 0.01665746364807657,
+     "calls_per_min": 0.9994478188845941,
+     "call_frac": 0.008490477530725208,
+     "unk_miss": 0.9582366589327146,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.2737819025522042,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.004640371229698376,
+     "sys_acc": 0.9066973079448457,
+     "sys_acc_unk": 0.037122969837587005,
+     "bg_filter": 0.26,
+     "ci": {
+      "unk_miss": [
+       0.9079,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0867,
+       0.0
+      ],
+      "sys_acc": [
+       0.8741,
+       0.9416
+      ],
+      "sys_acc_minus_random": [
+       -0.0001,
+       0.0027
+      ]
+     }
+    },
+    "conf+hz": {
+     "calls": 181,
+     "calls_per_frame": 0.01665746364807657,
+     "calls_per_min": 0.9994478188845941,
+     "call_frac": 0.008490477530725208,
+     "unk_miss": 0.9930394431554525,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.308584686774942,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.004640371229698376,
+     "sys_acc": 0.9058437294812869,
+     "sys_acc_unk": 0.0,
+     "bg_filter": 0.4550898203592814,
+     "ci": {
+      "unk_miss": [
+       0.9657,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0317,
+       0.0048
+      ],
+      "sys_acc": [
+       0.8725,
+       0.9416
+      ],
+      "sys_acc_minus_random": [
+       -0.0002,
+       0.0008
+      ]
+     }
+    },
+    "entropy+hz": {
+     "calls": 181,
+     "calls_per_frame": 0.01665746364807657,
+     "calls_per_min": 0.9994478188845941,
+     "call_frac": 0.008490477530725208,
+     "unk_miss": 0.9605568445475638,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.27610208816705334,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.004640371229698376,
+     "sys_acc": 0.9066316480630335,
+     "sys_acc_unk": 0.03480278422273782,
+     "bg_filter": 0.26973684210526316,
+     "ci": {
+      "unk_miss": [
+       0.913,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0816,
+       0.0
+      ],
+      "sys_acc": [
+       0.8739,
+       0.9416
+      ],
+      "sys_acc_minus_random": [
+       -0.0001,
+       0.0025
+      ]
+     }
+    },
+    "class+hz": {
+     "calls": 181,
+     "calls_per_frame": 0.01665746364807657,
+     "calls_per_min": 0.9994478188845941,
+     "call_frac": 0.008490477530725208,
+     "unk_miss": 0.9605568445475638,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.27610208816705334,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.004640371229698376,
+     "sys_acc": 0.9066316480630335,
+     "sys_acc_unk": 0.03480278422273782,
+     "bg_filter": 0.26973684210526316,
+     "ci": {
+      "unk_miss": [
+       0.913,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0816,
+       0.0
+      ],
+      "sys_acc": [
+       0.8739,
+       0.9416
+      ],
+      "sys_acc_minus_random": [
+       -0.0001,
+       0.0025
+      ]
+     }
+    },
+    "energy": {
+     "calls": 181,
+     "calls_per_frame": 0.01665746364807657,
+     "calls_per_min": 0.9994478188845941,
+     "call_frac": 0.008490477530725208,
+     "unk_miss": 0.9907192575406032,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.3062645011600928,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0,
+     "sys_acc": 0.9060407091267235,
+     "sys_acc_unk": 0.009280742459396751,
+     "bg_filter": 0.30994152046783624,
+     "ci": {
+      "unk_miss": [
+       0.9835,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0123,
+       0.0
+      ],
+      "sys_acc": [
+       0.8729,
+       0.9416
+      ],
+      "sys_acc_minus_random": [
+       0.0,
+       0.0008
+      ]
+     }
+    },
+    "size": {
+     "calls": 181,
+     "calls_per_frame": 0.01665746364807657,
+     "calls_per_min": 0.9994478188845941,
+     "call_frac": 0.008490477530725208,
+     "unk_miss": 1.0,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.31554524361948955,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0,
+     "sys_acc": 0.9055810899540381,
+     "sys_acc_unk": 0.0,
+     "bg_filter": 0.46715328467153283,
+     "ci": {
+      "unk_miss": [
+       1.0,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       0.0,
+       0.0051
+      ],
+      "sys_acc": [
+       0.8721,
+       0.9415
+      ],
+      "sys_acc_minus_random": [
+       -0.0003,
+       0.0004
+      ]
+     }
+    },
+    "oracle": {
+     "calls": 181,
+     "calls_per_frame": 0.01665746364807657,
+     "calls_per_min": 0.9994478188845941,
+     "call_frac": 0.008490477530725208,
+     "unk_miss": 0.877030162412993,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.1902552204176334,
+     "unk_vlm_none": 0.002320185614849188,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.018561484918793503,
+     "sys_acc": 0.913591595535128,
+     "sys_acc_unk": 0.10440835266821345,
+     "bg_filter": NaN,
+     "ci": {
+      "unk_miss": [
+       0.7901,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.2058,
+       0.0
+      ],
+      "sys_acc": [
+       0.8817,
+       0.9466
+      ],
+      "sys_acc_minus_random": [
+       0.0044,
+       0.0114
+      ]
+     }
+    },
+    "random": {
+     "calls": 181,
+     "calls_per_frame": 0.01665746364807657,
+     "calls_per_min": 0.9994478188845941,
+     "call_frac": 0.008490477530725208,
+     "unk_miss": 0.9976798143851509,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.31322505800464034,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0,
+     "sys_acc": 0.9055810899540381,
+     "sys_acc_unk": 0.002320185614849188,
+     "bg_filter": 0.2033898305084746,
+     "ci": {
+      "unk_miss": [
+       0.9949,
+       1.0
+      ],
+      "sys_acc": [
+       0.8721,
+       0.9416
+      ]
+     }
+    }
+   }
+  },
+  "2/min": {
+   "k": 362,
+   "calls_per_frame": 0.03333333333333333,
+   "gates": {
+    "conf": {
+     "calls": 362,
+     "calls_per_frame": 0.03331492729615314,
+     "calls_per_min": 1.9988956377691882,
+     "call_frac": 0.016980955061450417,
+     "unk_miss": 0.988399071925754,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.3039443155452436,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0,
+     "sys_acc": 0.9063690085357846,
+     "sys_acc_unk": 0.01160092807424594,
+     "bg_filter": 0.2944606413994169,
+     "ci": {
+      "unk_miss": [
+       0.9794,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0176,
+       0.0
+      ],
+      "sys_acc": [
+       0.873,
+       0.9417
+      ],
+      "sys_acc_minus_random": [
+       -0.0001,
+       0.0014
+      ]
+     }
+    },
+    "entropy": {
+     "calls": 362,
+     "calls_per_frame": 0.03331492729615314,
+     "calls_per_min": 1.9988956377691882,
+     "call_frac": 0.016980955061450417,
+     "unk_miss": 0.9048723897911833,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.22041763341067286,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.01160092807424594,
+     "sys_acc": 0.9084701247537754,
+     "sys_acc_unk": 0.08352668213457076,
+     "bg_filter": 0.2664359861591695,
+     "ci": {
+      "unk_miss": [
+       0.8005,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.1893,
+       0.0
+      ],
+      "sys_acc": [
+       0.8767,
+       0.9422
+      ],
+      "sys_acc_minus_random": [
+       -0.0001,
+       0.0065
+      ]
+     }
+    },
+    "class": {
+     "calls": 362,
+     "calls_per_frame": 0.03331492729615314,
+     "calls_per_min": 1.9988956377691882,
+     "call_frac": 0.016980955061450417,
+     "unk_miss": 0.9048723897911833,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.22041763341067286,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.01160092807424594,
+     "sys_acc": 0.9084701247537754,
+     "sys_acc_unk": 0.08352668213457076,
+     "bg_filter": 0.2664359861591695,
+     "ci": {
+      "unk_miss": [
+       0.8005,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.1893,
+       0.0
+      ],
+      "sys_acc": [
+       0.8767,
+       0.9422
+      ],
+      "sys_acc_minus_random": [
+       -0.0001,
+       0.0065
+      ]
+     }
+    },
+    "conf+hz": {
+     "calls": 362,
+     "calls_per_frame": 0.03331492729615314,
+     "calls_per_min": 1.9988956377691882,
+     "call_frac": 0.016980955061450417,
+     "unk_miss": 0.988399071925754,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.3039443155452436,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.009280742459396751,
+     "sys_acc": 0.9061063690085358,
+     "sys_acc_unk": 0.0,
+     "bg_filter": 0.403030303030303,
+     "ci": {
+      "unk_miss": [
+       0.9429,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0528,
+       0.0096
+      ],
+      "sys_acc": [
+       0.8729,
+       0.9418
+      ],
+      "sys_acc_minus_random": [
+       0.0,
+       0.0011
+      ]
+     }
+    },
+    "entropy+hz": {
+     "calls": 362,
+     "calls_per_frame": 0.03331492729615314,
+     "calls_per_min": 1.9988956377691882,
+     "call_frac": 0.016980955061450417,
+     "unk_miss": 0.9071925754060325,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.22273781902552203,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.013921113689095127,
+     "sys_acc": 0.9081418253447143,
+     "sys_acc_unk": 0.07888631090487239,
+     "bg_filter": 0.27986348122866894,
+     "ci": {
+      "unk_miss": [
+       0.8159,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.1745,
+       0.0
+      ],
+      "sys_acc": [
+       0.8761,
+       0.942
+      ],
+      "sys_acc_minus_random": [
+       -0.0001,
+       0.0059
+      ]
+     }
+    },
+    "class+hz": {
+     "calls": 362,
+     "calls_per_frame": 0.03331492729615314,
+     "calls_per_min": 1.9988956377691882,
+     "call_frac": 0.016980955061450417,
+     "unk_miss": 0.9071925754060325,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.22273781902552203,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.013921113689095127,
+     "sys_acc": 0.9081418253447143,
+     "sys_acc_unk": 0.07888631090487239,
+     "bg_filter": 0.27986348122866894,
+     "ci": {
+      "unk_miss": [
+       0.8159,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.1745,
+       0.0
+      ],
+      "sys_acc": [
+       0.8761,
+       0.942
+      ],
+      "sys_acc_minus_random": [
+       -0.0001,
+       0.0059
+      ]
+     }
+    },
+    "energy": {
+     "calls": 362,
+     "calls_per_frame": 0.03331492729615314,
+     "calls_per_min": 1.9988956377691882,
+     "call_frac": 0.016980955061450417,
+     "unk_miss": 0.988399071925754,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.3039443155452436,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0,
+     "sys_acc": 0.9063690085357846,
+     "sys_acc_unk": 0.01160092807424594,
+     "bg_filter": 0.2944606413994169,
+     "ci": {
+      "unk_miss": [
+       0.9794,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0176,
+       0.0
+      ],
+      "sys_acc": [
+       0.873,
+       0.9417
+      ],
+      "sys_acc_minus_random": [
+       -0.0001,
+       0.0014
+      ]
+     }
+    },
+    "size": {
+     "calls": 362,
+     "calls_per_frame": 0.03331492729615314,
+     "calls_per_min": 1.9988956377691882,
+     "call_frac": 0.016980955061450417,
+     "unk_miss": 1.0,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.31554524361948955,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0,
+     "sys_acc": 0.9055154300722259,
+     "sys_acc_unk": 0.0,
+     "bg_filter": 0.48936170212765956,
+     "ci": {
+      "unk_miss": [
+       1.0,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       0.0,
+       0.0102
+      ],
+      "sys_acc": [
+       0.8722,
+       0.9413
+      ],
+      "sys_acc_minus_random": [
+       -0.0006,
+       0.0003
+      ]
+     }
+    },
+    "oracle": {
+     "calls": 362,
+     "calls_per_frame": 0.03331492729615314,
+     "calls_per_min": 1.9988956377691882,
+     "call_frac": 0.016980955061450417,
+     "unk_miss": 0.7703016241299304,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.08120649651972157,
+     "unk_vlm_none": 0.004640371229698376,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.048723897911832945,
+     "sys_acc": 0.9208141825344714,
+     "sys_acc_unk": 0.18097447795823665,
+     "bg_filter": NaN,
+     "ci": {
+      "unk_miss": [
+       0.6214,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.3704,
+       0.0
+      ],
+      "sys_acc": [
+       0.8895,
+       0.9518
+      ],
+      "sys_acc_minus_random": [
+       0.0085,
+       0.0219
+      ]
+     }
+    },
+    "random": {
+     "calls": 362,
+     "calls_per_frame": 0.03331492729615314,
+     "calls_per_min": 1.9988956377691882,
+     "call_frac": 0.016980955061450417,
+     "unk_miss": 0.9953596287703016,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.3109048723897912,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.002320185614849188,
+     "sys_acc": 0.9055810899540381,
+     "sys_acc_unk": 0.002320185614849188,
+     "bg_filter": 0.21238938053097345,
+     "ci": {
+      "unk_miss": [
+       0.9898,
+       1.0
+      ],
+      "sys_acc": [
+       0.8722,
+       0.9415
+      ]
+     }
+    }
+   }
+  },
+  "4/min": {
+   "k": 724,
+   "calls_per_frame": 0.06666666666666667,
+   "gates": {
+    "conf": {
+     "calls": 724,
+     "calls_per_frame": 0.06662985459230628,
+     "calls_per_min": 3.9977912755383764,
+     "call_frac": 0.03396191012290083,
+     "unk_miss": 0.9860788863109049,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.30162412993039445,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0,
+     "sys_acc": 0.9072882468811556,
+     "sys_acc_unk": 0.013921113689095127,
+     "bg_filter": 0.26292466765140327,
+     "ci": {
+      "unk_miss": [
+       0.9719,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0172,
+       0.0
+      ],
+      "sys_acc": [
+       0.8742,
+       0.9423
+      ],
+      "sys_acc_minus_random": [
+       0.0008,
+       0.0025
+      ]
+     }
+    },
+    "entropy": {
+     "calls": 724,
+     "calls_per_frame": 0.06662985459230628,
+     "calls_per_min": 3.9977912755383764,
+     "call_frac": 0.03396191012290083,
+     "unk_miss": 0.8607888631090487,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.1716937354988399,
+     "unk_vlm_none": 0.004640371229698376,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.02088167053364269,
+     "sys_acc": 0.9099146421536441,
+     "sys_acc_unk": 0.11832946635730858,
+     "bg_filter": 0.25609756097560976,
+     "ci": {
+      "unk_miss": [
+       0.7289,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.2558,
+       0.0
+      ],
+      "sys_acc": [
+       0.8789,
+       0.9426
+      ],
+      "sys_acc_minus_random": [
+       0.0004,
+       0.0091
+      ]
+     }
+    },
+    "class": {
+     "calls": 724,
+     "calls_per_frame": 0.06662985459230628,
+     "calls_per_min": 3.9977912755383764,
+     "call_frac": 0.03396191012290083,
+     "unk_miss": 0.8607888631090487,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.1716937354988399,
+     "unk_vlm_none": 0.004640371229698376,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.02088167053364269,
+     "sys_acc": 0.9099146421536441,
+     "sys_acc_unk": 0.11832946635730858,
+     "bg_filter": 0.25609756097560976,
+     "ci": {
+      "unk_miss": [
+       0.7289,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.2558,
+       0.0
+      ],
+      "sys_acc": [
+       0.8789,
+       0.9426
+      ],
+      "sys_acc_minus_random": [
+       0.0004,
+       0.0091
+      ]
+     }
+    },
+    "conf+hz": {
+     "calls": 724,
+     "calls_per_frame": 0.06662985459230628,
+     "calls_per_min": 3.9977912755383764,
+     "call_frac": 0.03396191012290083,
+     "unk_miss": 0.988399071925754,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.3039443155452436,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.009280742459396751,
+     "sys_acc": 0.9072882468811556,
+     "sys_acc_unk": 0.0,
+     "bg_filter": 0.34961832061068704,
+     "ci": {
+      "unk_miss": [
+       0.9429,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0511,
+       0.0165
+      ],
+      "sys_acc": [
+       0.8746,
+       0.9421
+      ],
+      "sys_acc_minus_random": [
+       0.0005,
+       0.003
+      ]
+     }
+    },
+    "entropy+hz": {
+     "calls": 724,
+     "calls_per_frame": 0.06662985459230628,
+     "calls_per_min": 3.9977912755383764,
+     "call_frac": 0.03396191012290083,
+     "unk_miss": 0.8631090487238979,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.1740139211136891,
+     "unk_vlm_none": 0.004640371229698376,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.02088167053364269,
+     "sys_acc": 0.9097833223900197,
+     "sys_acc_unk": 0.11600928074245939,
+     "bg_filter": 0.2741652021089631,
+     "ci": {
+      "unk_miss": [
+       0.7289,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.2558,
+       0.0
+      ],
+      "sys_acc": [
+       0.8788,
+       0.9424
+      ],
+      "sys_acc_minus_random": [
+       0.0001,
+       0.0089
+      ]
+     }
+    },
+    "class+hz": {
+     "calls": 724,
+     "calls_per_frame": 0.06662985459230628,
+     "calls_per_min": 3.9977912755383764,
+     "call_frac": 0.03396191012290083,
+     "unk_miss": 0.8631090487238979,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.1740139211136891,
+     "unk_vlm_none": 0.004640371229698376,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.02088167053364269,
+     "sys_acc": 0.9097833223900197,
+     "sys_acc_unk": 0.11600928074245939,
+     "bg_filter": 0.2741652021089631,
+     "ci": {
+      "unk_miss": [
+       0.7289,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.2558,
+       0.0
+      ],
+      "sys_acc": [
+       0.8788,
+       0.9424
+      ],
+      "sys_acc_minus_random": [
+       0.0001,
+       0.0089
+      ]
+     }
+    },
+    "energy": {
+     "calls": 724,
+     "calls_per_frame": 0.06662985459230628,
+     "calls_per_min": 3.9977912755383764,
+     "call_frac": 0.03396191012290083,
+     "unk_miss": 0.9860788863109049,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.30162412993039445,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0,
+     "sys_acc": 0.9072225869993434,
+     "sys_acc_unk": 0.013921113689095127,
+     "bg_filter": 0.26548672566371684,
+     "ci": {
+      "unk_miss": [
+       0.9719,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.0172,
+       0.0
+      ],
+      "sys_acc": [
+       0.8741,
+       0.9423
+      ],
+      "sys_acc_minus_random": [
+       0.0007,
+       0.0024
+      ]
+     }
+    },
+    "size": {
+     "calls": 724,
+     "calls_per_frame": 0.06662985459230628,
+     "calls_per_min": 3.9977912755383764,
+     "call_frac": 0.03396191012290083,
+     "unk_miss": 1.0,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.31554524361948955,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.0,
+     "sys_acc": 0.9053184504267893,
+     "sys_acc_unk": 0.0,
+     "bg_filter": 0.4691358024691358,
+     "ci": {
+      "unk_miss": [
+       1.0,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       0.0,
+       0.0165
+      ],
+      "sys_acc": [
+       0.8718,
+       0.9406
+      ],
+      "sys_acc_minus_random": [
+       -0.0012,
+       0.0006
+      ]
+     }
+    },
+    "oracle": {
+     "calls": 724,
+     "calls_per_frame": 0.06662985459230628,
+     "calls_per_min": 3.9977912755383764,
+     "call_frac": 0.03396191012290083,
+     "unk_miss": 0.691415313225058,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.0,
+     "unk_vlm_none": 0.0069605568445475635,
+     "unk_hold": 0.002320185614849188,
+     "unk_vlm_wrong": 0.07424593967517401,
+     "sys_acc": 0.9265922521339461,
+     "sys_acc_unk": 0.23201856148491878,
+     "bg_filter": 0.1608695652173913,
+     "ci": {
+      "unk_miss": [
+       0.5021,
+       1.0
+      ],
+      "unk_miss_minus_random": [
+       -0.4815,
+       0.0
+      ],
+      "sys_acc": [
+       0.8963,
+       0.9567
+      ],
+      "sys_acc_minus_random": [
+       0.0121,
+       0.0298
+      ]
+     }
+    },
+    "random": {
+     "calls": 724,
+     "calls_per_frame": 0.06662985459230628,
+     "calls_per_min": 3.9977912755383764,
+     "call_frac": 0.03396191012290083,
+     "unk_miss": 0.9907192575406032,
+     "unk_no_cand": 0.6844547563805105,
+     "unk_not_called": 0.3062645011600928,
+     "unk_vlm_none": 0.0,
+     "unk_hold": 0.0,
+     "unk_vlm_wrong": 0.002320185614849188,
+     "sys_acc": 0.9055810899540381,
+     "sys_acc_unk": 0.0069605568445475635,
+     "bg_filter": 0.20600858369098712,
+     "ci": {
+      "unk_miss": [
+       0.9835,
+       1.0
+      ],
+      "sys_acc": [
+       0.8725,
+       0.9408
+      ]
+     }
+    }
+   }
+  }
+ }
+}

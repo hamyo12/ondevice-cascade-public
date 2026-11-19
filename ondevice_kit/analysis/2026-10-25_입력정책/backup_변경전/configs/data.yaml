@@ -1,0 +1,52 @@
+# 데이터 구성 (온디바이스 Cascade 실험, 개선안 2.1·2.3)
+# 경로는 실행 인자 --env-data 로 덮어쓸 수 있다. 이미지·라벨은 env_data 구조를 그대로 읽는다:
+#   {env_data}/{env}/{category}/images/{stem}.jpg, {env_data}/{env}/{category}/labels/{stem}.xml
+env_data: <JH>/env_data
+
+# 학습 항구와 다른 항구(평가 전용). 개선안 2.3
+train_env: jeongja1
+other_envs: [yeosu7, yeosu8, daecheon2]
+
+# 클립 단위 분할 비율(학습/검증/테스트). 날짜로 층화한다. 클립 = env + 날짜_클립번호
+split:
+  ratios: [0.7, 0.1, 0.2]
+  seed: 0
+
+# 탐지 클래스. 개선안 2.1 의 파일럿 후보 세 가지 중 하나를 고른다(1주차 결정).
+#   ship1  : (a) 선박 단일
+#   ship2  : (b) 선박·어망부표
+#   ship3  : 탐지대상 정의안 — 선박·어망부표·등대
+# 학습 클래스가 아닌 객체(기타부유물·부표 등)는 라벨에서 빠져 배경이 된다(미지 객체).
+class_mode: ship1
+class_modes:
+  ship1: {선박: 0}
+  ship2: {선박: 0, 어망부표: 1}
+  ship3: {선박: 0, 어망부표: 1, 등대: 2}
+class_names:
+  ship1: [vessel]
+  ship2: [vessel, net_float]
+  ship3: [vessel, net_float, lighthouse]
+
+# 타일 (개선안 2.1: 수평선을 따라 640 타일 6장 + 전체 축소 1장)
+tiles:
+  size: 640
+  n_band: 6                 # 4K 폭 3840 / 640
+  full_frame: true          # 전체 프레임을 긴 변 640 으로 줄인 1장(640×360)
+  horizon_gate: 0.4         # 수평선 inlier 가 이보다 낮으면 manifest 에 low_conf 로 표시(타일은 그대로 만든다)
+  min_visible: 0.3          # 타일에 잘린 박스는 원래 면적의 이 비율 이상 보일 때만 라벨로 남긴다
+  min_box_px: 2             # 잘린 뒤 가로·세로가 이보다 작으면 버린다
+  neg_keep:                 # 객체 없는 밴드 타일을 남길 확률(용량 절약). 전체 축소 타일은 항상 남긴다
+    train: 0.2
+    val: 0.2
+    test: 1.0
+  jpeg_quality: 95
+
+# VLM 평가 crop (개선안 2.2·2.4, E2)
+crops:
+  size: 448                 # Qwen3.5 이미지 토큰 = H·W/1024 → 196
+  context: 3.0              # crop 한 변 = max(박스 가로, 세로) × context
+  min_side: 64              # crop 한 변 하한(원본 px)
+  size_bins: [16, 32, 64, 128]   # 박스 높이 구간 경계(px)
+  per_class_bin_cap: 150    # 클래스 × 높이 구간마다 최대 crop 수
+  n_background: 300         # 객체 없는 무작위 밴드 crop(“없음” 범주 확인용)
+  seed: 0

@@ -1,0 +1,32 @@
+# 실행하면 생기는 것 · 데이터 · 모델 (공개 저장소에 넣지 않는다)
+__pycache__/
+*.pyc
+*.cache
+*.pt
+*.onnx
+*.gguf
+*.zip
+*.tar.gz
+
+ondevice_kit/datasets/
+ondevice_kit/logs/
+ondevice_kit/vlm_eval/
+ondevice_kit/vlm_cand/
+ondevice_kit/pi_inputs/
+ondevice_kit/release/
+ondevice_kit/outputs/det/
+ondevice_kit/outputs/vlm_models/*
+!ondevice_kit/outputs/vlm_models/models_record.txt
+ondevice_kit/outputs/train/*/weights/
+*.jpg
+ondevice_kit/logs_pi/**/mem_*.jsonl
+
+# AI-Hub 원본을 정리한 폴더: 설명과 스크립트만 둔다
+env_data/*
+!env_data/README.md
+!env_data/밴드기준_클래스.md
+!env_data/scripts/
+
+# 서버 · Pi 사이 파일 전달용 계정
+pi_share_account*
+.netrc

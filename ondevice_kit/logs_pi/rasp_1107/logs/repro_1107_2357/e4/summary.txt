@@ -1,0 +1,14 @@
+| 실행 | 구성 | 수평선 | 처리/버림 | FPS (재생 · 처리 능력) | 프레임 ms p50/p95 (유휴 · 호출 중) | 수평선 ms p50 | 추론 ms p50 | 수평선 출처 | 검출−IMU px p50/p90 | 호출 수 · 분당 | T p50 | 대기 p95 | VLM 판단 지연 p50/p95 · ≤60s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| det_t4 | detector t4 | detect | 978/0 | 1.001 · 2.434 | 399.9/520.9 · None/None | 25.2 | 351.15 | {'imu': 0.418, 'detect': 0.466, 'hold': 0.116} | 63.2/214.99 | 0 · 0.0 | None | None | None/None · None |
+| cas_q8_0_t2 | cascade t2 | detect | 975/3 | 0.997 · 1.481 | 501.4/643.7 · 899.95/1145.12 | 34.1 | 474.3 | {'imu': 0.419, 'detect': 0.467, 'hold': 0.114} | 63.1/214.68 | 31 · 1.9 | 14.27 | 21.23 | 19.23/34.96 · 1.0 |
+
+[det_t4] 트랙 810, 결정 {None: 545, 'det': 265}, 큐에서 버림 {}, 기타 물체 트랙 110 중 결정 못 함 110; 답 {}
+  MODS 정답: 후보 재현율 {'vessel': 0.116, 'person': 0.096, 'other': 0.055} (박스 {'vessel': 2266, 'person': 437, 'other': 9545}), 선박 이름 맞힘 0.078, 호출 {}
+
+[cas_q8_0_t2] 트랙 804, 결정 {None: 509, 'vlm': 31, 'det': 264}, 큐에서 버림 {'track_lost': 226, 'timeout': 1}, 기타 물체 트랙 110 중 결정 못 함 101; 답 {'none_land': 7, 'net_float': 5, 'vessel': 12, 'person': 2, 'cannot_tell': 1, 'nav_mark': 3, 'none_water': 1}
+  MODS 정답: 후보 재현율 {'vessel': 0.116, 'person': 0.096, 'other': 0.054} (박스 {'vessel': 2265, 'person': 437, 'other': 9534}), 선박 이름 맞힘 0.078, 호출 {'background/hold': 1, 'background/ok': 7, 'background/wrong': 17, 'other/ok': 2, 'other/wrong': 1, 'person/ok': 1, 'vessel/ok': 2}
+4K 프레임(det_frame_hz_t4): 합계 p50 1029.4 ms, 0.962 FPS, 수평선 p50 27.48 ms, 출처 {'center': 3, 'detect': 47}
+4K 프레임(det_frame_stored_t4): 합계 p50 1013.93 ms, 0.979 FPS, 수평선 p50 0.02 ms, 출처 {}
+cas_q8_0_t2: VmHWM {'llama-server': 3357.1, 'python': 278.1} MB, 합계 최대 3635.0 MB, 스왑 최대 316.5 MB, 최고 61.5 °C, 스로틀 ['0x50000', '0x50005']
+det_t4: VmHWM {'python': 271.7} MB, 합계 최대 271.4 MB, 스왑 최대 316.8 MB, 최고 56.0 °C, 스로틀 ['0x50000', '0x50005']

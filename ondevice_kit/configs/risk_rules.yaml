@@ -1,0 +1,19 @@
+# 위험 규칙표 (개선안 2.4·2.5, 제안). VLM 에게 위험을 묻지 않고 범주로 정한다.
+# near_* 기준값은 1주차에 정한다(아래 값은 자리표시).
+category:
+  vessel: {risk: by_geometry}          # 크기·수평선 아래 거리로 근접 판정
+  net_float: {risk: obstacle}          # 감김
+  debris: {risk: obstacle}             # 감김·충돌
+  nav_mark: {risk: by_attributes}      # 2차 속성 질의(색·형상·두표)로 매핑, 불가면 caution
+  lighthouse: {risk: none}
+  animal: {risk: none}
+  none_water: {risk: none}
+  none_land: {risk: none}
+  person: {risk: critical}
+  cannot_tell: {risk: hold}            # 경보 유지, 다음 프레임 재관찰
+geometry:
+  near_box_h_px: 120                   # 자리표시(확인 필요)
+  near_below_horizon_px: 200           # 자리표시(확인 필요)
+situation:                             # 2.5 종합 규칙
+  abnormal_critical: [smoke_fire, listing_capsized, people_nearby]
+  collision: {bearing_rate_max_deg_s: 0.2, approach_min_rel_growth_s: 0.02}   # 자리표시(확인 필요)

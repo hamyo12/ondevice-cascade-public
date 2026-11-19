@@ -1,0 +1,19 @@
+{
+ "runs": "logs/baseline_1031_1721/vlm_f16.jsonl",
+ "n": 18,
+ "skipped": 2,
+ "T_s": {
+  "mean": 28.07,
+  "p50": 28.01,
+  "p95": 28.43,
+  "max": 28.54
+ },
+ "prompt_ms_p50": 27487.9,
+ "prompt_tokens_p50": 365,
+ "predicted_ms_p50": 498.9,
+ "N_max_per_min": {
+  "by_p50": 2.14,
+  "by_p95": 2.11
+ },
+ "valid_answers": 18
+}

@@ -1,0 +1,11 @@
+# 2026-11-01 최종 구성 모델 sha256 (탐지기: ship3o 11n, 10/29 학습·내보내기 / VLM: outputs/vlm_models/models_record.txt 와 같음)
+# 41 · 44 의 json 은 앞 16자리(model_sha256)만 적는다: FP32 50fd27184eb1c3aa, INT8 xhead b863d39dc16aab29, INT8 xdec 7bbf8b025d5b7d72
+50fd27184eb1c3aaba143560c879f6c2a0d66cfa481b1f68fb8381ae2bb0a3c3 outputs/train/ship3o_mix_yolo11n/weights/best.onnx
+d8501f3a4a443929f009e8e33d5eff2fa6fae81d9a26889c0b829adcc7e5b4e4 outputs/train/ship3o_mix_yolo11n/weights/best.pt
+7bbf8b025d5b7d729189cdf0cbf81d19f04156d6ac8361216af6f4ea9c54880e outputs/train/ship3o_mix_yolo11n/weights/best_int8_xdec.onnx
+b863d39dc16aab2963020735743b75d4d7b7aea283968e9f4017b8db319fb44a outputs/train/ship3o_mix_yolo11n/weights/best_int8_xhead.onnx
+dc11be2ca4519954a3e4b013ef59497b5522209987d67891851113eda89619f1  outputs/vlm_models/Qwen3.5-2B-BF16.gguf
+7035e9cb8d7c6a9681d07eef9a364783e86ea4cd73faab2eabb4f43a101830c7  outputs/vlm_models/mmproj-F16.gguf
+575eddc35774ca9ea250541bb7ba4c639e2502941ea6826b52208483b0a42788  outputs/vlm_models/model-F16.gguf
+284065f8acaec712709728ad508d7c82a3125b5154df44f4c2ce8911eaa08d16  outputs/vlm_models/model-Q8_0.gguf
+ff6728ebe9442f5759b6b740f6daf8c3eee5a070303359d680033f6e597a2b2d  outputs/vlm_models/model-Q4_K_M.gguf

@@ -1,0 +1,56 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.003.509 I srv  llama_server: initializing ...
+0.00.003.524 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.004.040 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.006.039 I srv    load_model: loading model 'scripts/../outputs/vlm_models/model-Q8_0.gguf'
+0.30.310.877 I cmn          init: llama threadpool init, n_threads = 4
+0.30.663.244 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.30.663.248 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.30.663.249 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.37.671.116 I srv    load_model: loaded multimodal model, 'scripts/../outputs/vlm_models/mmproj-F16.gguf'
+0.38.045.737 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.38.051.639 I srv  llama_server: model loaded
+0.38.051.647 I srv  llama_server: listening on http://127.0.0.1:18080
+0.38.703.652 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.38.704.072 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.40.831.047 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 49 new tokens
+0.40.831.137 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 49 new tokens
+0.42.604.707 W find_slot: non-consecutive token position 18 after 4 for sequence 0 with 8 new tokens
+0.42.604.745 W find_slot: non-consecutive token position 18 after 4 for sequence 0 with 8 new tokens
+0.42.899.988 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =     61, progress = 0.94, t =   4.20 s / 14.54 tokens per second
+0.43.147.942 I slot print_timing: id  0 | task 0 | prompt eval time =    4443.73 ms /    65 tokens (   68.37 ms per token,    14.63 tokens per second)
+0.43.147.952 I slot print_timing: id  0 | task 0 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token,     0.00 tokens per second)
+0.43.147.953 I slot print_timing: id  0 | task 0 |       total time =    4443.73 ms /    66 tokens
+0.43.147.956 I slot print_timing: id  0 | task 0 |    graphs reused =          1
+0.43.147.957 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.43.147.993 I slot      release: id  0 | task 0 | stop processing: n_tokens = 65, truncated = 0
+0.44.917.940 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 65, t_last = 181095744100
+0.44.933.649 I slot launch_slot_: id  0 | task 4 | processing task, is_child = 0
+0.47.876.244 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 49 new tokens
+0.47.876.449 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 49 new tokens
+0.50.153.875 W find_slot: non-consecutive token position 171 after 4 for sequence 0 with 161 new tokens
+0.50.154.097 W find_slot: non-consecutive token position 171 after 4 for sequence 0 with 161 new tokens
+0.56.391.313 I slot print_timing: id  0 | task 4 | prompt processing, n_tokens =    214, progress = 0.98, t =  11.46 s / 18.68 tokens per second
+0.57.357.179 I slot print_timing: id  0 | task 4 | prompt eval time =   11894.37 ms /   218 tokens (   54.56 ms per token,    18.33 tokens per second)
+0.57.357.193 I slot print_timing: id  0 | task 4 |        eval time =     529.11 ms /     2 tokens (  529.11 ms per token,     1.89 tokens per second)
+0.57.357.194 I slot print_timing: id  0 | task 4 |       total time =   12423.48 ms /   220 tokens
+0.57.357.196 I slot print_timing: id  0 | task 4 |    graphs reused =          1
+0.57.357.196 I slot print_timing: id  0 | task 4 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.57.357.250 I slot      release: id  0 | task 4 | stop processing: n_tokens = 219, truncated = 0
+1.14.940.879 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 219, t_last = 181109953357
+1.14.956.965 I slot launch_slot_: id  0 | task 9 | processing task, is_child = 0
+1.17.721.851 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 49 new tokens
+1.17.721.942 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 49 new tokens
+1.20.057.356 W find_slot: non-consecutive token position 167 after 4 for sequence 0 with 157 new tokens
+1.20.057.534 W find_slot: non-consecutive token position 167 after 4 for sequence 0 with 157 new tokens
+1.26.272.627 I slot print_timing: id  0 | task 9 | prompt processing, n_tokens =    210, progress = 0.98, t =  11.32 s / 18.56 tokens per second
+1.27.340.958 I slot print_timing: id  0 | task 9 | prompt eval time =   11878.31 ms /   214 tokens (   55.51 ms per token,    18.02 tokens per second)
+1.27.340.969 I slot print_timing: id  0 | task 9 |        eval time =     505.64 ms /     2 tokens (  505.64 ms per token,     1.98 tokens per second)
+1.27.340.970 I slot print_timing: id  0 | task 9 |       total time =   12383.95 ms /   216 tokens
+1.27.340.971 I slot print_timing: id  0 | task 9 |    graphs reused =          1
+1.27.340.972 I slot print_timing: id  0 | task 9 |   graph reallocs =          0    /     0        (same size) / (changed size)
+1.27.341.026 I slot      release: id  0 | task 9 | stop processing: n_tokens = 215, truncated = 0
+11.36.143.258 I srv    operator(): operator(): cleaning up before exit...

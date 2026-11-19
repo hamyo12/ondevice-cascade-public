@@ -1,0 +1,27 @@
+{
+  "weights": "outputs/train/ship2_mix_yolo11n/weights/best.pt",
+  "data": "datasets/ship2_mix/dataset.yaml",
+  "split": "test",
+  "mAP50": 0.6288,
+  "mAP50_95": 0.3528,
+  "per_class": {
+    "vessel": {
+      "P": 0.8333,
+      "R": 0.8553,
+      "AP50": 0.8817,
+      "AP50_95": 0.5179
+    },
+    "net_float": {
+      "P": 0.5906,
+      "R": 0.3538,
+      "AP50": 0.3759,
+      "AP50_95": 0.1877
+    }
+  },
+  "speed_ms": {
+    "preprocess": 0.5602827461572144,
+    "inference": 1.0769918058175452,
+    "loss": 0.00012891181669143914,
+    "postprocess": 0.7169139130112708
+  }
+}

@@ -1,0 +1,33 @@
+{
+ "samples": 10006,
+ "duration_s": 1009.2,
+ "cgroup": null,
+ "procs": {
+  "536174": {
+   "cmd": "~/llama.cpp/build/bin/llama-server -m scripts/../outputs/vlm_models/model-Q8_0.gguf --mmproj scripts/../outputs/vlm_models/mmproj-F16.gguf --ctx-size 4",
+   "max_VmHWM_mb": 3341.8,
+   "max_VmRSS_mb": 3341.8,
+   "max_RssAnon_mb": 3326.6,
+   "max_RssFile_mb": 15.2,
+   "max_VmSwap_mb": 52.1
+  },
+  "536265": {
+   "cmd": "python scripts/44_e4_run.py --clip ~/mods_e4/clips/kope101-00020790-00022680.jsonl ~/mods_e4/clips/kope104-00057660-00058480.jsonl ~/",
+   "max_VmHWM_mb": 279.2,
+   "max_VmRSS_mb": 279.2,
+   "max_RssAnon_mb": 219.7,
+   "max_RssFile_mb": 59.7,
+   "max_VmSwap_mb": 0
+  }
+ },
+ "cgroup_peak_mb": null,
+ "sum_rss_peak_mb_sampled": 3604.6,
+ "mem_available_min_mb": 3636.6,
+ "swap_used_max_mb": 552.2,
+ "pgmajfault_total": 1468,
+ "temp_max_c": 56.5,
+ "throttled_seen": [
+  "0x50000",
+  "0x50005"
+ ]
+}

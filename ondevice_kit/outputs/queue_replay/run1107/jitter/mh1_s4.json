@@ -1,0 +1,45 @@
+{
+ "setting": {
+  "min_hits": 1,
+  "skip_det_conf": null,
+  "keep_lost_s": 0.0,
+  "jitter_s": 1.0,
+  "seed": 4
+ },
+ "track_id_mismatch": 0,
+ "horizon": "detect",
+ "hz_src_same_as_pi": 1.0,
+ "tracks": 804,
+ "need": 540,
+ "need3": 175,
+ "calls": 34,
+ "calls_per_min": 2.02,
+ "persist_judged": 22,
+ "persist_judged_frac": 0.126,
+ "persist_in60_frac": 0.12,
+ "need_judged": 27,
+ "need_judged_frac": 0.05,
+ "low_value_calls": 7,
+ "low_value_frac": 0.206,
+ "calls_1frame": 4,
+ "calls_det_ge05": 4,
+ "calls_det_any": 7,
+ "vlm_decided": 27,
+ "lat_p50": 20.5,
+ "lat_p95": 36.2,
+ "lat_le60_frac": 0.963,
+ "answers": {
+  "none_land": 5,
+  "vessel": 14,
+  "net_float": 5,
+  "person": 1,
+  "nav_mark": 6,
+  "none_water": 1,
+  "cannot_tell": 2
+ },
+ "dropped": {
+  "track_lost": 740,
+  "overflow": 17
+ },
+ "new_vlm_queries": 6
+}

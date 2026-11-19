@@ -1,0 +1,112 @@
+
+######## 본 항구 test (ship3o_mix_yolo11n_test): 프레임 10866, 후보 21089, held-out 정답 431, 분당 2회 = 호출 362개
+
+=== 게이트 class: held-out 정확도 Cascade 0.281 / Always-on 0.434 = 65% | 손실 66 · 이득 0 (순 66)
+ 손실 원인: {'not_called': 66, 'other_cand': 0}
+ [gt_cls]
+        held  always_ok  casc_ok  loss  ratio
+gt_cls                                       
+기타부유물     93          0        0     0    NaN
+등대       185         81       29    52   0.36
+부표       153        106       92    14   0.87
+ [env]
+           held  always_ok  casc_ok  loss  ratio
+env                                             
+daecheon2   243        106       92    14   0.87
+jeongja1    188         81       29    52   0.36
+ [size]
+        held  always_ok  casc_ok  loss  ratio
+size                                         
+16–32     77         23       17     6   0.74
+32–64    191         83       75     8   0.90
+64–128    73         14        8     6   0.57
+≥128      90         67       21    46   0.31
+ 못 불린 손실 정답의 최고 후보: 탐지 클래스 {'other_obj': 53, 'vessel': 13} | 신뢰도 p50 0.79 | 순위/k p50 1.2 · ≤2k 57 · ≤4k 61
+  탐지 클래스 × 정답 {('등대', 'other_obj'): 52, ('부표', 'other_obj'): 1, ('부표', 'vessel'): 13}
+ 불린 후보 362 → 정답 범주 {'배경': 169, '부표': 101, '등대': 64, '어망부표': 27, '기타부유물': 1}
+   탐지 클래스 {'other_obj': 362} | held-out 후보 중 VLM 맞힘 123 / 166
+   같은 정답에 2번 이상 불린 호출(중복 몫) 2 / 정답이 있는 호출 193
+
+=== 게이트 alt: held-out 정확도 Cascade 0.165 / Always-on 0.434 = 38% | 손실 116 · 이득 0 (순 116)
+ 손실 원인: {'not_called': 116, 'other_cand': 0}
+ [gt_cls]
+        held  always_ok  casc_ok  loss  ratio
+gt_cls                                       
+기타부유물     93          0        0     0    NaN
+등대       185         81        2    79   0.02
+부표       153        106       69    37   0.65
+ [env]
+           held  always_ok  casc_ok  loss  ratio
+env                                             
+daecheon2   243        106       69    37   0.65
+jeongja1    188         81        2    79   0.02
+ [size]
+        held  always_ok  casc_ok  loss  ratio
+size                                         
+16–32     77         23       20     3   0.87
+32–64    191         83       49    34   0.59
+64–128    73         14        0    14   0.00
+≥128      90         67        2    65   0.03
+ 못 불린 손실 정답의 최고 후보: 탐지 클래스 {'other_obj': 107, 'vessel': 9} | 신뢰도 p50 0.75 | 순위/k p50 1.8 · ≤2k 79 · ≤4k 111
+  탐지 클래스 × 정답 {('등대', 'other_obj'): 79, ('부표', 'other_obj'): 28, ('부표', 'vessel'): 9}
+ 불린 후보 362 → 정답 범주 {'배경': 203, '부표': 78, '어망부표': 63, '등대': 14, '선박': 3, '기타부유물': 1}
+   탐지 클래스 {'other_obj': 213, 'net_float': 103, 'vessel': 46} | held-out 후보 중 VLM 맞힘 73 / 93
+   같은 정답에 2번 이상 불린 호출(중복 몫) 2 / 정답이 있는 호출 159
+ class 게이트 호출 수별 Always-on 대비: 1/분 28% · 2/분 65% · 4/분 95% · 8/분 97% · 16/분 99% · 32/분 100%
+
+######## 처음 보는 항구 여수7·8 (ship3o_mix_yolo11n_other): 프레임 4134, 후보 11201, held-out 정답 864, 분당 2회 = 호출 138개
+
+=== 게이트 entropy: held-out 정확도 Cascade 0.078 / Always-on 0.488 = 16% | 손실 355 · 이득 0 (순 355)
+ 손실 원인: {'not_called': 355, 'other_cand': 0}
+ [gt_cls]
+        held  always_ok  casc_ok  loss  ratio
+gt_cls                                       
+기타부유물    159          0        0     0    NaN
+등대        13          1        0     1   0.00
+부표       692        421       67   354   0.16
+ [env]
+        held  always_ok  casc_ok  loss  ratio
+env                                          
+yeosu7    68          4        0     4   0.00
+yeosu8   796        418       67   351   0.16
+ [size]
+        held  always_ok  casc_ok  loss  ratio
+size                                         
+<16        4          0        0     0    NaN
+16–32    643        335       60   275   0.18
+32–64    170         82        7    75   0.09
+64–128    41          5        0     5   0.00
+≥128       6          0        0     0    NaN
+ 못 불린 손실 정답의 최고 후보: 탐지 클래스 {'vessel': 173, 'net_float': 151, 'other_obj': 31} | 신뢰도 p50 0.22 | 순위/k p50 5.3 · ≤2k 49 · ≤4k 132
+  탐지 클래스 × 정답 {('등대', 'other_obj'): 1, ('부표', 'net_float'): 151, ('부표', 'other_obj'): 30, ('부표', 'vessel'): 173}
+ 불린 후보 138 → 정답 범주 {'부표': 74, '배경': 59, '기타부유물': 3, '선박': 2}
+   탐지 클래스 {'vessel': 69, 'net_float': 42, 'other_obj': 27} | held-out 후보 중 VLM 맞힘 67 / 77
+   같은 정답에 2번 이상 불린 호출(중복 몫) 0 / 정답이 있는 호출 79
+
+=== 게이트 alt: held-out 정확도 Cascade 0.068 / Always-on 0.488 = 14% | 손실 363 · 이득 0 (순 363)
+ 손실 원인: {'not_called': 363, 'other_cand': 0}
+ [gt_cls]
+        held  always_ok  casc_ok  loss  ratio
+gt_cls                                       
+기타부유물    159          0        0     0    NaN
+등대        13          1        0     1   0.00
+부표       692        421       59   362   0.14
+ [env]
+        held  always_ok  casc_ok  loss  ratio
+env                                          
+yeosu7    68          4        0     4   0.00
+yeosu8   796        418       59   359   0.14
+ [size]
+        held  always_ok  casc_ok  loss  ratio
+size                                         
+<16        4          0        0     0    NaN
+16–32    643        335       49   286   0.15
+32–64    170         82       10    72   0.12
+64–128    41          5        0     5   0.00
+≥128       6          0        0     0    NaN
+ 못 불린 손실 정답의 최고 후보: 탐지 클래스 {'vessel': 186, 'net_float': 161, 'other_obj': 16} | 신뢰도 p50 0.22 | 순위/k p50 7.6 · ≤2k 35 · ≤4k 86
+  탐지 클래스 × 정답 {('등대', 'other_obj'): 1, ('부표', 'net_float'): 161, ('부표', 'other_obj'): 15, ('부표', 'vessel'): 186}
+ 불린 후보 138 → 정답 범주 {'배경': 67, '부표': 67, '기타부유물': 3, '선박': 1}
+   탐지 클래스 {'other_obj': 74, 'vessel': 42, 'net_float': 22} | held-out 후보 중 VLM 맞힘 59 / 70
+   같은 정답에 2번 이상 불린 호출(중복 몫) 0 / 정답이 있는 호출 71
+ entropy 게이트 호출 수별 Always-on 대비: 1/분 9% · 2/분 16% · 4/분 27% · 8/분 47% · 16/분 72% · 32/분 89%

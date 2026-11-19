@@ -1,0 +1,23 @@
+# 2026-11-01 서버 실제 환경 기록 (pip list --format=freeze 중 관련 패키지). Python 3.11.7, NVIDIA RTX 6000 Ada Generation, 580.178.04
+huggingface_hub==1.22.0
+matplotlib==3.8.0
+matplotlib-inline==0.1.6
+numpy==1.26.4
+numpydoc==1.5.0
+onnx==1.23.2
+onnxruntime==1.31.1
+onnxslim==0.1.98
+opencv-contrib-python==4.10.0.84
+opencv-python==4.10.0.84
+pandas==2.3.3
+pillow==10.2.0
+PyYAML==6.0.2
+requests==2.31.0
+requests-file==1.5.1
+requests-toolbelt==1.0.0
+scipy==1.11.4
+torch==2.12.1+cu126
+torchaudio==2.11.0+cu126
+torchvision==0.27.1+cu126
+ultralytics==8.4.115
+ultralytics-thop==2.1.6

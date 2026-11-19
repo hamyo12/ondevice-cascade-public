@@ -1,0 +1,277 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.008.214 I srv  llama_server: initializing ...
+0.00.008.236 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.008.761 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.011.885 I srv    load_model: loading model 'scripts/../outputs/vlm_models/model-Q8_0.gguf'
+0.27.035.219 I cmn          init: llama threadpool init, n_threads = 4
+0.27.338.323 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.27.338.327 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.27.338.328 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.34.127.640 I srv    load_model: loaded multimodal model, 'scripts/../outputs/vlm_models/mmproj-F16.gguf'
+0.34.448.624 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.34.454.502 I srv  llama_server: model loaded
+0.34.454.510 I srv  llama_server: listening on http://127.0.0.1:18080
+0.40.618.787 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.40.619.223 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.59.431.285 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+0.59.431.560 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+1.08.653.826 W find_slot: non-consecutive token position 174 after 4 for sequence 0 with 157 new tokens
+1.08.654.007 W find_slot: non-consecutive token position 174 after 4 for sequence 0 with 157 new tokens
+1.15.623.667 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    357, progress = 0.99, t =  35.00 s / 10.20 tokens per second
+1.17.223.518 I slot print_timing: id  0 | task 0 | prompt eval time =   35835.76 ms /   361 tokens (   99.27 ms per token,    10.07 tokens per second)
+1.17.223.546 I slot print_timing: id  0 | task 0 |        eval time =     768.46 ms /     2 tokens (  768.46 ms per token,     1.30 tokens per second)
+1.17.223.548 I slot print_timing: id  0 | task 0 |       total time =   36604.22 ms /   363 tokens
+1.17.223.555 I slot print_timing: id  0 | task 0 |    graphs reused =          1
+1.17.223.558 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+1.17.223.655 I slot      release: id  0 | task 0 | stop processing: n_tokens = 362, truncated = 0
+1.17.246.356 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 362, t_last = 100014494121
+1.17.287.678 I slot launch_slot_: id  0 | task 5 | processing task, is_child = 0
+1.36.602.958 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+1.36.603.206 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+1.45.559.579 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+1.45.560.138 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+1.53.361.091 I slot print_timing: id  0 | task 5 | prompt processing, n_tokens =    361, progress = 0.99, t =  36.07 s / 10.01 tokens per second
+1.54.814.770 I slot print_timing: id  0 | task 5 | prompt eval time =   36822.52 ms /   365 tokens (  100.88 ms per token,     9.91 tokens per second)
+1.54.814.786 I slot print_timing: id  0 | task 5 |        eval time =     704.53 ms /     2 tokens (  704.53 ms per token,     1.42 tokens per second)
+1.54.814.786 I slot print_timing: id  0 | task 5 |       total time =   37527.05 ms /   367 tokens
+1.54.814.787 I slot print_timing: id  0 | task 5 |    graphs reused =          1
+1.54.814.788 I slot print_timing: id  0 | task 5 |   graph reallocs =          0    /     0        (same size) / (changed size)
+1.54.814.833 I slot      release: id  0 | task 5 | stop processing: n_tokens = 366, truncated = 0
+1.54.838.017 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 366, t_last = 100052085296
+1.54.887.049 I slot launch_slot_: id  0 | task 10 | processing task, is_child = 0
+2.14.371.120 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+2.14.371.507 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+2.23.451.401 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+2.23.451.754 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+2.30.659.838 I slot print_timing: id  0 | task 10 | prompt processing, n_tokens =    361, progress = 0.99, t =  35.77 s / 10.09 tokens per second
+2.32.178.572 I slot print_timing: id  0 | task 10 | prompt eval time =   36526.64 ms /   365 tokens (  100.07 ms per token,     9.99 tokens per second)
+2.32.178.595 I slot print_timing: id  0 | task 10 |        eval time =     764.77 ms /     2 tokens (  764.77 ms per token,     1.31 tokens per second)
+2.32.178.597 I slot print_timing: id  0 | task 10 |       total time =   37291.41 ms /   367 tokens
+2.32.178.600 I slot print_timing: id  0 | task 10 |    graphs reused =          1
+2.32.178.601 I slot print_timing: id  0 | task 10 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2.32.179.411 I slot      release: id  0 | task 10 | stop processing: n_tokens = 366, truncated = 0
+2.32.202.702 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 366, t_last = 100089449878
+2.32.244.168 I slot launch_slot_: id  0 | task 15 | processing task, is_child = 0
+2.51.374.056 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+2.51.374.313 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+3.00.419.043 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+3.00.419.296 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+3.07.947.418 I slot print_timing: id  0 | task 15 | prompt processing, n_tokens =    361, progress = 0.99, t =  35.70 s / 10.11 tokens per second
+3.09.431.420 I slot print_timing: id  0 | task 15 | prompt eval time =   36421.16 ms /   365 tokens (   99.78 ms per token,    10.02 tokens per second)
+3.09.431.435 I slot print_timing: id  0 | task 15 |        eval time =     766.04 ms /     2 tokens (  766.04 ms per token,     1.31 tokens per second)
+3.09.431.437 I slot print_timing: id  0 | task 15 |       total time =   37187.20 ms /   367 tokens
+3.09.431.438 I slot print_timing: id  0 | task 15 |    graphs reused =          1
+3.09.431.439 I slot print_timing: id  0 | task 15 |   graph reallocs =          0    /     0        (same size) / (changed size)
+3.09.431.518 I slot      release: id  0 | task 15 | stop processing: n_tokens = 366, truncated = 0
+3.09.456.955 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 366, t_last = 100126701981
+3.09.510.947 I slot launch_slot_: id  0 | task 20 | processing task, is_child = 0
+3.29.024.795 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+3.29.025.296 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+3.37.965.868 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+3.37.966.086 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+3.45.550.815 I slot print_timing: id  0 | task 20 | prompt processing, n_tokens =    361, progress = 0.99, t =  36.04 s / 10.02 tokens per second
+3.47.159.090 I slot print_timing: id  0 | task 20 | prompt eval time =   36827.96 ms /   365 tokens (  100.90 ms per token,     9.91 tokens per second)
+3.47.159.117 I slot print_timing: id  0 | task 20 |        eval time =     820.11 ms /     2 tokens (  820.11 ms per token,     1.22 tokens per second)
+3.47.159.119 I slot print_timing: id  0 | task 20 |       total time =   37648.06 ms /   367 tokens
+3.47.159.120 I slot print_timing: id  0 | task 20 |    graphs reused =          1
+3.47.159.121 I slot print_timing: id  0 | task 20 |   graph reallocs =          0    /     0        (same size) / (changed size)
+3.47.159.215 I slot      release: id  0 | task 20 | stop processing: n_tokens = 366, truncated = 0
+3.47.184.313 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 366, t_last = 100164429679
+3.47.223.273 I slot launch_slot_: id  0 | task 25 | processing task, is_child = 0
+4.07.076.156 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+4.07.076.465 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+4.16.153.336 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+4.16.155.220 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+4.23.772.463 I slot print_timing: id  0 | task 25 | prompt processing, n_tokens =    361, progress = 0.99, t =  36.55 s / 9.88 tokens per second
+4.25.292.894 I slot print_timing: id  0 | task 25 | prompt eval time =   37292.30 ms /   365 tokens (  102.17 ms per token,     9.79 tokens per second)
+4.25.292.922 I slot print_timing: id  0 | task 25 |        eval time =     777.24 ms /     2 tokens (  777.24 ms per token,     1.29 tokens per second)
+4.25.292.924 I slot print_timing: id  0 | task 25 |       total time =   38069.54 ms /   367 tokens
+4.25.292.925 I slot print_timing: id  0 | task 25 |    graphs reused =          1
+4.25.292.925 I slot print_timing: id  0 | task 25 |   graph reallocs =          0    /     0        (same size) / (changed size)
+4.25.292.994 I slot      release: id  0 | task 25 | stop processing: n_tokens = 366, truncated = 0
+4.25.307.455 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 366, t_last = 100202563458
+4.25.340.004 I slot launch_slot_: id  0 | task 30 | processing task, is_child = 0
+4.44.906.497 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+4.44.906.857 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+4.54.153.734 W find_slot: non-consecutive token position 175 after 4 for sequence 0 with 158 new tokens
+4.54.153.924 W find_slot: non-consecutive token position 175 after 4 for sequence 0 with 158 new tokens
+5.01.454.161 I slot print_timing: id  0 | task 30 | prompt processing, n_tokens =    358, progress = 0.99, t =  36.11 s / 9.91 tokens per second
+5.03.044.047 I slot print_timing: id  0 | task 30 | prompt eval time =   36852.10 ms /   362 tokens (  101.80 ms per token,     9.82 tokens per second)
+5.03.044.097 I slot print_timing: id  0 | task 30 |        eval time =     851.88 ms /     2 tokens (  851.88 ms per token,     1.17 tokens per second)
+5.03.044.098 I slot print_timing: id  0 | task 30 |       total time =   37703.98 ms /   364 tokens
+5.03.044.100 I slot print_timing: id  0 | task 30 |    graphs reused =          1
+5.03.044.100 I slot print_timing: id  0 | task 30 |   graph reallocs =          0    /     0        (same size) / (changed size)
+5.03.044.195 I slot      release: id  0 | task 30 | stop processing: n_tokens = 363, truncated = 0
+5.03.062.042 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 363, t_last = 100240314659
+5.03.094.366 I slot launch_slot_: id  0 | task 35 | processing task, is_child = 0
+5.22.483.413 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+5.22.484.008 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+5.31.527.649 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+5.31.527.846 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+5.39.176.377 I slot print_timing: id  0 | task 35 | prompt processing, n_tokens =    361, progress = 0.99, t =  36.08 s / 10.01 tokens per second
+5.40.759.837 I slot print_timing: id  0 | task 35 | prompt eval time =   36873.85 ms /   365 tokens (  101.02 ms per token,     9.90 tokens per second)
+5.40.759.851 I slot print_timing: id  0 | task 35 |        eval time =     791.57 ms /     2 tokens (  791.57 ms per token,     1.26 tokens per second)
+5.40.759.852 I slot print_timing: id  0 | task 35 |       total time =   37665.42 ms /   367 tokens
+5.40.759.854 I slot print_timing: id  0 | task 35 |    graphs reused =          1
+5.40.759.854 I slot print_timing: id  0 | task 35 |   graph reallocs =          0    /     0        (same size) / (changed size)
+5.40.759.938 I slot      release: id  0 | task 35 | stop processing: n_tokens = 366, truncated = 0
+5.40.777.019 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 366, t_last = 100278030402
+5.40.814.335 I slot launch_slot_: id  0 | task 40 | processing task, is_child = 0
+6.00.481.677 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+6.00.482.404 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+6.09.660.936 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+6.09.661.423 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+6.17.431.709 I slot print_timing: id  0 | task 40 | prompt processing, n_tokens =    361, progress = 0.99, t =  36.62 s / 9.86 tokens per second
+6.18.928.627 I slot print_timing: id  0 | task 40 | prompt eval time =   37321.95 ms /   365 tokens (  102.25 ms per token,     9.78 tokens per second)
+6.18.928.638 I slot print_timing: id  0 | task 40 |        eval time =     792.29 ms /     2 tokens (  792.29 ms per token,     1.26 tokens per second)
+6.18.928.639 I slot print_timing: id  0 | task 40 |       total time =   38114.24 ms /   367 tokens
+6.18.928.640 I slot print_timing: id  0 | task 40 |    graphs reused =          1
+6.18.928.641 I slot print_timing: id  0 | task 40 |   graph reallocs =          0    /     0        (same size) / (changed size)
+6.18.928.729 I slot      release: id  0 | task 40 | stop processing: n_tokens = 366, truncated = 0
+6.18.959.612 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 366, t_last = 100316199192
+6.18.994.079 I slot launch_slot_: id  0 | task 45 | processing task, is_child = 0
+6.38.606.059 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+6.38.606.684 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+6.47.805.103 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+6.47.805.468 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+6.55.423.091 I slot print_timing: id  0 | task 45 | prompt processing, n_tokens =    361, progress = 0.99, t =  36.43 s / 9.91 tokens per second
+6.56.994.510 I slot print_timing: id  0 | task 45 | prompt eval time =   37213.30 ms /   365 tokens (  101.95 ms per token,     9.81 tokens per second)
+6.56.994.535 I slot print_timing: id  0 | task 45 |        eval time =     787.07 ms /     2 tokens (  787.07 ms per token,     1.27 tokens per second)
+6.56.994.537 I slot print_timing: id  0 | task 45 |       total time =   38000.37 ms /   367 tokens
+6.56.994.538 I slot print_timing: id  0 | task 45 |    graphs reused =          1
+6.56.994.539 I slot print_timing: id  0 | task 45 |   graph reallocs =          0    /     0        (same size) / (changed size)
+6.56.994.673 I slot      release: id  0 | task 45 | stop processing: n_tokens = 366, truncated = 0
+6.57.009.374 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 366, t_last = 100354265137
+6.57.047.249 I slot launch_slot_: id  0 | task 50 | processing task, is_child = 0
+7.16.300.132 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+7.16.300.709 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+7.25.438.976 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+7.25.439.156 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+7.33.127.639 I slot print_timing: id  0 | task 50 | prompt processing, n_tokens =    361, progress = 0.99, t =  36.08 s / 10.01 tokens per second
+7.34.631.446 I slot print_timing: id  0 | task 50 | prompt eval time =   36785.13 ms /   365 tokens (  100.78 ms per token,     9.92 tokens per second)
+7.34.631.467 I slot print_timing: id  0 | task 50 |        eval time =     799.00 ms /     2 tokens (  799.00 ms per token,     1.25 tokens per second)
+7.34.631.469 I slot print_timing: id  0 | task 50 |       total time =   37584.14 ms /   367 tokens
+7.34.631.471 I slot print_timing: id  0 | task 50 |    graphs reused =          1
+7.34.631.472 I slot print_timing: id  0 | task 50 |   graph reallocs =          0    /     0        (same size) / (changed size)
+7.34.633.603 I slot      release: id  0 | task 50 | stop processing: n_tokens = 366, truncated = 0
+7.34.652.711 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 366, t_last = 100391904119
+7.34.683.930 I slot launch_slot_: id  0 | task 55 | processing task, is_child = 0
+7.54.516.278 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+7.54.516.887 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+8.03.527.291 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+8.03.527.674 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+8.11.202.046 I slot print_timing: id  0 | task 55 | prompt processing, n_tokens =    361, progress = 0.99, t =  36.52 s / 9.89 tokens per second
+8.12.736.095 I slot print_timing: id  0 | task 55 | prompt eval time =   37275.59 ms /   365 tokens (  102.12 ms per token,     9.79 tokens per second)
+8.12.736.125 I slot print_timing: id  0 | task 55 |        eval time =     776.52 ms /     2 tokens (  776.52 ms per token,     1.29 tokens per second)
+8.12.736.127 I slot print_timing: id  0 | task 55 |       total time =   38052.11 ms /   367 tokens
+8.12.736.128 I slot print_timing: id  0 | task 55 |    graphs reused =          1
+8.12.736.129 I slot print_timing: id  0 | task 55 |   graph reallocs =          0    /     0        (same size) / (changed size)
+8.12.736.587 I slot      release: id  0 | task 55 | stop processing: n_tokens = 366, truncated = 0
+8.12.753.201 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 366, t_last = 100430007052
+8.12.789.511 I slot launch_slot_: id  0 | task 60 | processing task, is_child = 0
+8.32.445.426 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+8.32.445.714 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+8.41.446.641 W find_slot: non-consecutive token position 175 after 4 for sequence 0 with 158 new tokens
+8.41.447.049 W find_slot: non-consecutive token position 175 after 4 for sequence 0 with 158 new tokens
+8.48.884.328 I slot print_timing: id  0 | task 60 | prompt processing, n_tokens =    358, progress = 0.99, t =  36.09 s / 9.92 tokens per second
+8.50.361.500 I slot print_timing: id  0 | task 60 | prompt eval time =   36843.56 ms /   362 tokens (  101.78 ms per token,     9.83 tokens per second)
+8.50.361.526 I slot print_timing: id  0 | task 60 |        eval time =     728.30 ms /     2 tokens (  728.30 ms per token,     1.37 tokens per second)
+8.50.361.528 I slot print_timing: id  0 | task 60 |       total time =   37571.86 ms /   364 tokens
+8.50.361.529 I slot print_timing: id  0 | task 60 |    graphs reused =          1
+8.50.361.530 I slot print_timing: id  0 | task 60 |   graph reallocs =          0    /     0        (same size) / (changed size)
+8.50.361.641 I slot      release: id  0 | task 60 | stop processing: n_tokens = 363, truncated = 0
+8.50.381.433 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 363, t_last = 100467632105
+8.50.418.917 I slot launch_slot_: id  0 | task 65 | processing task, is_child = 0
+9.10.236.462 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+9.10.236.758 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+9.19.132.999 W find_slot: non-consecutive token position 179 after 4 for sequence 0 with 162 new tokens
+9.19.133.411 W find_slot: non-consecutive token position 179 after 4 for sequence 0 with 162 new tokens
+9.26.997.675 I slot print_timing: id  0 | task 65 | prompt processing, n_tokens =    362, progress = 0.99, t =  36.58 s / 9.90 tokens per second
+9.28.562.959 I slot print_timing: id  0 | task 65 | prompt eval time =   37325.06 ms /   366 tokens (  101.98 ms per token,     9.81 tokens per second)
+9.28.563.075 I slot print_timing: id  0 | task 65 |        eval time =     818.92 ms /     2 tokens (  818.92 ms per token,     1.22 tokens per second)
+9.28.563.092 I slot print_timing: id  0 | task 65 |       total time =   38143.98 ms /   368 tokens
+9.28.563.106 I slot print_timing: id  0 | task 65 |    graphs reused =          1
+9.28.563.119 I slot print_timing: id  0 | task 65 |   graph reallocs =          0    /     0        (same size) / (changed size)
+9.28.563.444 I slot      release: id  0 | task 65 | stop processing: n_tokens = 367, truncated = 0
+9.28.585.850 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 367, t_last = 100505834104
+9.28.619.116 I slot launch_slot_: id  0 | task 70 | processing task, is_child = 0
+9.48.319.286 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+9.48.319.792 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+9.57.288.110 W find_slot: non-consecutive token position 179 after 4 for sequence 0 with 162 new tokens
+9.57.288.307 W find_slot: non-consecutive token position 179 after 4 for sequence 0 with 162 new tokens
+10.04.758.226 I slot print_timing: id  0 | task 70 | prompt processing, n_tokens =    362, progress = 0.99, t =  36.14 s / 10.02 tokens per second
+10.06.272.418 I slot print_timing: id  0 | task 70 | prompt eval time =   36908.56 ms /   366 tokens (  100.84 ms per token,     9.92 tokens per second)
+10.06.272.974 I slot print_timing: id  0 | task 70 |        eval time =     744.45 ms /     2 tokens (  744.45 ms per token,     1.34 tokens per second)
+10.06.273.164 I slot print_timing: id  0 | task 70 |       total time =   37653.01 ms /   368 tokens
+10.06.273.270 I slot print_timing: id  0 | task 70 |    graphs reused =          1
+10.06.273.383 I slot print_timing: id  0 | task 70 |   graph reallocs =          0    /     0        (same size) / (changed size)
+10.06.274.074 I slot      release: id  0 | task 70 | stop processing: n_tokens = 367, truncated = 0
+10.06.293.922 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 367, t_last = 100543544809
+10.06.338.861 I slot launch_slot_: id  0 | task 75 | processing task, is_child = 0
+10.25.929.628 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+10.25.929.878 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+10.34.600.108 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+10.34.600.331 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+10.42.135.188 I slot print_timing: id  0 | task 75 | prompt processing, n_tokens =    361, progress = 0.99, t =  35.80 s / 10.08 tokens per second
+10.43.663.195 I slot print_timing: id  0 | task 75 | prompt eval time =   36514.12 ms /   365 tokens (  100.04 ms per token,    10.00 tokens per second)
+10.43.663.207 I slot print_timing: id  0 | task 75 |        eval time =     810.13 ms /     2 tokens (  810.13 ms per token,     1.23 tokens per second)
+10.43.663.209 I slot print_timing: id  0 | task 75 |       total time =   37324.25 ms /   367 tokens
+10.43.663.210 I slot print_timing: id  0 | task 75 |    graphs reused =          1
+10.43.663.210 I slot print_timing: id  0 | task 75 |   graph reallocs =          0    /     0        (same size) / (changed size)
+10.43.663.623 I slot      release: id  0 | task 75 | stop processing: n_tokens = 366, truncated = 0
+10.43.687.519 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 366, t_last = 100580934091
+10.43.749.431 I slot launch_slot_: id  0 | task 80 | processing task, is_child = 0
+11.03.345.068 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+11.03.346.120 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+11.12.289.371 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+11.12.289.884 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+11.19.840.176 I slot print_timing: id  0 | task 80 | prompt processing, n_tokens =    361, progress = 0.99, t =  36.09 s / 10.00 tokens per second
+11.21.342.633 I slot print_timing: id  0 | task 80 | prompt eval time =   36833.45 ms /   365 tokens (  100.91 ms per token,     9.91 tokens per second)
+11.21.342.674 I slot print_timing: id  0 | task 80 |        eval time =     759.67 ms /     2 tokens (  759.67 ms per token,     1.32 tokens per second)
+11.21.342.676 I slot print_timing: id  0 | task 80 |       total time =   37593.12 ms /   367 tokens
+11.21.342.681 I slot print_timing: id  0 | task 80 |    graphs reused =          1
+11.21.342.682 I slot print_timing: id  0 | task 80 |   graph reallocs =          0    /     0        (same size) / (changed size)
+11.21.343.362 I slot      release: id  0 | task 80 | stop processing: n_tokens = 366, truncated = 0
+11.21.400.799 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 366, t_last = 100618613853
+11.21.454.211 I slot launch_slot_: id  0 | task 85 | processing task, is_child = 0
+11.42.180.860 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+11.42.181.382 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+11.51.340.350 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+11.51.340.574 W find_slot: non-consecutive token position 178 after 4 for sequence 0 with 161 new tokens
+11.58.796.447 I slot print_timing: id  0 | task 85 | prompt processing, n_tokens =    361, progress = 0.99, t =  37.34 s / 9.67 tokens per second
+12.00.291.530 I slot print_timing: id  0 | task 85 | prompt eval time =   38112.75 ms /   365 tokens (  104.42 ms per token,     9.58 tokens per second)
+12.00.291.561 I slot print_timing: id  0 | task 85 |        eval time =     724.12 ms /     2 tokens (  724.12 ms per token,     1.38 tokens per second)
+12.00.291.563 I slot print_timing: id  0 | task 85 |       total time =   38836.87 ms /   367 tokens
+12.00.291.564 I slot print_timing: id  0 | task 85 |    graphs reused =          1
+12.00.291.565 I slot print_timing: id  0 | task 85 |   graph reallocs =          0    /     0        (same size) / (changed size)
+12.00.291.650 I slot      release: id  0 | task 85 | stop processing: n_tokens = 366, truncated = 0
+12.00.311.951 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 366, t_last = 100657562114
+12.00.345.195 I slot launch_slot_: id  0 | task 90 | processing task, is_child = 0
+12.19.560.649 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+12.19.560.942 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+12.28.822.700 W find_slot: non-consecutive token position 172 after 4 for sequence 0 with 155 new tokens
+12.28.823.009 W find_slot: non-consecutive token position 172 after 4 for sequence 0 with 155 new tokens
+12.35.978.177 I slot print_timing: id  0 | task 90 | prompt processing, n_tokens =    355, progress = 0.99, t =  35.63 s / 9.96 tokens per second
+12.37.570.600 I slot print_timing: id  0 | task 90 | prompt eval time =   36395.19 ms /   359 tokens (  101.38 ms per token,     9.86 tokens per second)
+12.37.570.613 I slot print_timing: id  0 | task 90 |        eval time =     829.86 ms /     2 tokens (  829.86 ms per token,     1.21 tokens per second)
+12.37.570.614 I slot print_timing: id  0 | task 90 |       total time =   37225.04 ms /   361 tokens
+12.37.570.616 I slot print_timing: id  0 | task 90 |    graphs reused =          1
+12.37.570.617 I slot print_timing: id  0 | task 90 |   graph reallocs =          0    /     0        (same size) / (changed size)
+12.37.570.726 I slot      release: id  0 | task 90 | stop processing: n_tokens = 360, truncated = 0
+12.37.607.643 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 360, t_last = 100694841190
+12.37.678.574 I slot launch_slot_: id  0 | task 95 | processing task, is_child = 0
+12.57.058.042 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+12.57.058.369 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 196 new tokens
+13.06.257.340 W find_slot: non-consecutive token position 179 after 4 for sequence 0 with 162 new tokens
+13.06.257.730 W find_slot: non-consecutive token position 179 after 4 for sequence 0 with 162 new tokens
+13.13.857.600 I slot print_timing: id  0 | task 95 | prompt processing, n_tokens =    362, progress = 0.99, t =  36.18 s / 10.01 tokens per second
+13.15.455.896 I slot print_timing: id  0 | task 95 | prompt eval time =   36955.62 ms /   366 tokens (  100.97 ms per token,     9.90 tokens per second)
+13.15.455.917 I slot print_timing: id  0 | task 95 |        eval time =     821.62 ms /     2 tokens (  821.62 ms per token,     1.22 tokens per second)
+13.15.455.918 I slot print_timing: id  0 | task 95 |       total time =   37777.24 ms /   368 tokens
+13.15.455.919 I slot print_timing: id  0 | task 95 |    graphs reused =          1
+13.15.455.919 I slot print_timing: id  0 | task 95 |   graph reallocs =          0    /     0        (same size) / (changed size)
+13.15.456.286 I slot      release: id  0 | task 95 | stop processing: n_tokens = 367, truncated = 0
+13.16.503.388 I srv    operator(): operator(): cleaning up before exit...

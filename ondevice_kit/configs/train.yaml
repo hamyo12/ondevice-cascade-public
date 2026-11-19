@@ -1,0 +1,25 @@
+# 탐지기 학습 설정 (개선안 2.1, E1). 20_train_yolo.py 가 읽는다.
+models: [yolo11n.pt, yolo11s.pt]   # 1주차에 두 크기를 모두 학습한다
+imgsz: 640
+epochs: 100
+patience: 20
+batch: 32
+workers: 16                 # 2026-10-26 8·16·32 비교는 워커가 CPU 2개에 묶인 채 잰 것이다. 풀면(20_train_yolo.py unpin_workers) 16개로 약 712장/s
+seed: 0
+deterministic: true
+device: 0
+optimizer: auto
+cos_lr: false
+# 소형 객체가 많아 기본 증강 중 크기를 크게 줄이는 것은 약하게 둔다(제안)
+scale: 0.3
+mosaic: 1.0
+close_mosaic: 10
+fliplr: 0.5
+flipud: 0.0
+
+# 내보내기 (개선안 3.1: FP32 기준선, INT8 사후 양자화)
+export:
+  opset: 17
+  calib_tiles: 300          # INT8 보정에 쓸 학습 타일 수(종류 × 소형 객체 포함 여부로 층화, 21_export_onnx.py)
+  per_channel: true
+  quant_format: QDQ

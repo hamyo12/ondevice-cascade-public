@@ -1,0 +1,33 @@
+{
+ "samples": 7192,
+ "duration_s": 733.1,
+ "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p316515-i316516.scope",
+ "procs": {
+  "316524": {
+   "cmd": "~/llama.cpp/build/bin/llama-server -m scripts/../outputs/vlm_models/model-Q4_K_M.gguf --mmproj scripts/../outputs/vlm_models/mmproj-F16.gguf --ctx-size",
+   "max_VmHWM_mb": 3307.2,
+   "max_VmRSS_mb": 3307.2,
+   "max_RssAnon_mb": 3292.1,
+   "max_RssFile_mb": 15.4,
+   "max_VmSwap_mb": 144.4
+  },
+  "316620": {
+   "cmd": "python scripts/41_det_bench.py --model pi_inputs/yolo11n.onnx --mode frame --frames pi_inputs/frames --env jeongja1 --threads 2 --loop 86400 --out logs/baseline",
+   "max_VmHWM_mb": 430.5,
+   "max_VmRSS_mb": 430.5,
+   "max_RssAnon_mb": 377.0,
+   "max_RssFile_mb": 55.6,
+   "max_VmSwap_mb": 46.2
+  }
+ },
+ "cgroup_peak_mb": null,
+ "sum_rss_peak_mb_sampled": 3681.6,
+ "mem_available_min_mb": 3463.9,
+ "swap_used_max_mb": 609.1,
+ "pgmajfault_total": 4306,
+ "temp_max_c": 65.3,
+ "throttled_seen": [
+  "0x50000",
+  "0x50005"
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "samples": 49437,
+ "duration_s": 5040.3,
+ "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/tmux-spawn-00d62de4-d930-4bea-87ea-52ab44c6f604.scope",
+ "procs": {
+  "636707": {
+   "cmd": "~/llama.cpp/build/bin/llama-server -m scripts/../outputs/vlm_models/model-Q8_0_srv.gguf --mmproj scripts/../outputs/vlm_models/mmproj-F16.gguf --ctx-si",
+   "max_VmHWM_mb": 3361.9,
+   "max_VmRSS_mb": 3361.9,
+   "max_RssAnon_mb": 3346.7,
+   "max_RssFile_mb": 15.2,
+   "max_VmSwap_mb": 0
+  },
+  "636960": {
+   "cmd": "python scripts/41_det_bench.py --model pi_inputs/yolo11n.onnx --mode frame --frames pi_inputs/frames --env jeongja1 --threads 2 --loop 86400 --out logs/vlm300_1",
+   "max_VmHWM_mb": 443.9,
+   "max_VmRSS_mb": 443.9,
+   "max_RssAnon_mb": 389.2,
+   "max_RssFile_mb": 55.2,
+   "max_VmSwap_mb": 0
+  }
+ },
+ "cgroup_peak_mb": null,
+ "sum_rss_peak_mb_sampled": 3805.8,
+ "mem_available_min_mb": 3305.8,
+ "swap_used_max_mb": 384.4,
+ "pgmajfault_total": 514,
+ "temp_max_c": 63.7,
+ "throttled_seen": [
+  "0x50000",
+  "0x50005"
+ ]
+}

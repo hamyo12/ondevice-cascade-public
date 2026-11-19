@@ -1,0 +1,141 @@
+[
+ {
+  "run": "cas_q8_0_t2",
+  "mode": "cascade",
+  "horizon": "detect",
+  "gate": "alt",
+  "threads": 2,
+  "realtime": true,
+  "frames": 978,
+  "processed": 978,
+  "skipped": 0,
+  "wall_s": 1007.5,
+  "fps": 1.001,
+  "fps_capacity": 1.627,
+  "drop_rate": 0.0,
+  "ms": {
+   "decode": {
+    "p50": 10.9,
+    "p95": 32.31
+   },
+   "horizon": {
+    "p50": 30.1,
+    "p95": 84.16
+   },
+   "tiles": {
+    "p50": 12.2,
+    "p95": 26.81
+   },
+   "infer": {
+    "p50": 423.4,
+    "p95": 813.11
+   },
+   "post": {
+    "p50": 1.2,
+    "p95": 4.4
+   },
+   "total": {
+    "p50": 497.1,
+    "p95": 951.7
+   }
+  },
+  "total_ms_idle": {
+   "p50": 435.95,
+   "p95": 555.73,
+   "n": 554
+  },
+  "total_ms_vlm": {
+   "p50": 821.4,
+   "p95": 1049.86,
+   "n": 424
+  },
+  "lag_p95_s": 0.97,
+  "horizon_src": {
+   "imu": 0.418,
+   "detect": 0.466,
+   "hold": 0.116
+  },
+  "det_err_imu_px": {
+   "p50": 63.2,
+   "p90": 214.99
+  },
+  "used_err_imu_px": {
+   "p50": 4.75,
+   "p90": 193.51
+  },
+  "used_err_gt_px": {
+   "p50": 42.1,
+   "p90": 200.96
+  },
+  "calls": {
+   "n": 34,
+   "per_min": 2.03,
+   "T_s": {
+    "p50": 12.89,
+    "p95": 14.6
+   },
+   "wait_s": {
+    "p50": 4.96,
+    "p95": 20.93
+   },
+   "answers": {
+    "none_land": 4,
+    "vessel": 15,
+    "net_float": 6,
+    "person": 1,
+    "cannot_tell": 3,
+    "nav_mark": 5
+   },
+   "requeue": 3
+  },
+  "tracks": {
+   "n": 810,
+   "decided_by": {
+    "null": 519,
+    "vlm": 26,
+    "det": 257,
+    "det+vlm": 8
+   },
+   "dropped": {
+    "track_lost": 745,
+    "overflow": 18
+   },
+   "other_obj": 110,
+   "other_obj_undecided": 102,
+   "vlm_latency_s": {
+    "p50": 17.8,
+    "p95": 33.75,
+    "le60": 0.971,
+    "n": 34
+   },
+   "det_latency_s": {
+    "p95": 1.29
+   }
+  },
+  "gt": {
+   "cand_recall": {
+    "vessel": 0.116,
+    "person": 0.096,
+    "other": 0.055
+   },
+   "gt_boxes": {
+    "vessel": 2266,
+    "person": 437,
+    "other": 9545
+   },
+   "vessel_named": 0.078,
+   "calls_by_gt": {
+    "background/hold": 1,
+    "background/ok": 4,
+    "background/wrong": 21,
+    "other/hold": 2,
+    "other/ok": 4,
+    "other/wrong": 1,
+    "person/ok": 1
+   },
+   "vlm_acc_person": 1.0,
+   "vlm_acc_other": 0.571,
+   "vlm_acc_background": 0.154
+  }
+ }
+]

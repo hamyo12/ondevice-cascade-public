@@ -1,0 +1,64 @@
+# E4 Pi 클립 재생 (2026-11-01, 설계현황 2절 파이프라인 ①–⑩ 한 프로세스, 남은실험 R3·R4). 44_e4_run.py 가 읽는다.
+# 값은 모두 제안값이다. 34_trigger_sim.py 의 E3 재생과 같은 기준(후보 conf ≥ 0.05, 탐지 인정 0.25, 수평선 항 20 / 400 px)을 따른다.
+
+clip:
+  fps: 1.0                  # 재생 속도(카메라 입력). MODS 라벨 프레임은 10 fps 영상의 10장마다 1장 = 1 fps
+  realtime: true            # true: 벽시계로 프레임을 공급하고, 처리가 늦으면 밀린 프레임은 버린다(실제 카메라). false: 모든 프레임을 차례로(정확도 확인용)
+
+horizon:                    # ① 실행용 수평선(horizon_rt.py). 입력정책 문서 7.2
+  source: detect            # detect(영상 검출 + 대체) | imu(MODS IMU 마스크) | gt(MODS 물가선) | stored(data/horizons) | center
+  work_width: 640           # 검출 작업 폭. 4K 는 전체 타일 축소(640×360)를 같이 쓴다
+  gate: 0.4                 # inlier 가 이보다 낮으면 검출값을 버린다(data.yaml tiles.horizon_gate 와 같은 값)
+  max_jump_frac: 0.08       # 직전 채택값과 가운데 높이 차가 프레임 높이의 이 비율을 넘으면 버린다(1 fps 에서 선체 흔들림 허용)
+  max_tilt_jump_deg: 4.0    # 기울기 차 한도
+  hold_frames: 3            # 버린 뒤 직전 채택값을 유지하는 프레임 수. 넘으면 IMU(있을 때) → 세로 가운데
+  smooth: 0.3               # 채택 때 직전 값과의 지수 평활 가중(0 이면 평활 없음)
+  use_imu_fallback: true    # detect 일 때 대체로 IMU 를 쓸지(MODS 만 있음. AI-Hub 는 없음)
+
+detector:
+  model: pi_inputs/yolo11n_int8.onnx   # xhead (10/31 채택)
+  threads: 4                # 탐지기 스레드. cascade 에서는 VLM(llama-server 4스레드)과 코어를 나눈다 → 실행 인자로 2 를 따로 잰다
+  cand_conf: 0.05           # 호출 후보 최저 신뢰도(26_make_cand_crops.py --conf-min 과 같음)
+  det_conf: 0.25            # 부르지 않은 트랙의 탐지 클래스를 최종 답으로 인정할 신뢰도(34 --det-conf)
+
+track:                      # ⑤ 간단 IoU 추적. 1 fps 라 IoU 만으로는 끊기므로 중심 거리 조건을 같이 쓴다
+  iou_min: 0.2
+  center_dist: 1.0          # 중심 거리 ≤ 이 값 × max(앞 박스 가로, 세로) 이면 같은 물체 후보
+  max_age: 3                # 처리한 프레임 기준으로 이만큼 안 보이면 트랙 종료(버린 프레임은 세지 않는다)
+  min_hits: 2               # 이 횟수 이상 보인 트랙만 호출 후보. 2026-11-07 1 → 2(큐 진입 조건 A, analysis/2026-11-07_큐진입조건; 1–5차 Pi 는 1)
+
+queue:                      # ⑥ 우선순위 · ⑦ 큐
+  gate: alt                 # class(본 항구) | entropy(새 항구) | alt(번갈아, 항구를 모를 때) | conf. 10/29 E3 결론
+  horizon_term: true        # 수평선 타당성 배율(34 의 +hz): 수평선보다 margin 위면 × 0.1, 아래로 멀수록 최대 × 1.5
+  hz_margin: 20
+  hz_scale: 400
+  calls_per_min: 2          # 예산. 호출 시작 사이 최소 간격 = 60 / calls_per_min 초
+  max_len: 20               # 큐 최대 길이. 넘치면 점수 낮은 것부터 버린다
+  max_wait_s: 60            # 이보다 오래 기다린 항목은 버린다(판단 지연 기준 ⑨ 60 s)
+  recall_hold: true         # VLM 이 '모르겠음'(J)이면 그 트랙을 한 번 더 큐에 넣는다(위험 규칙 hold = 재관찰)
+  recall_after_s: 20
+  skip_det_conf: 0.25       # 2026-11-07 큐 진입 조건 B: 탐지기가 이 신뢰도 이상으로 판정한 트랙(선박 · 어망부표)은 큐에 넣지 않는다. 0.25 = det_conf 라 탐지기 판정 트랙 전부. null = 끔(1–5차 Pi)
+                            # 재생 결과: 지속 트랙 판단 10.3 → 15.5%, 낮은 가치 호출 10 → 0, ⑨ p95 33 → 41 s(analysis/2026-11-07_큐진입조건)
+
+crop:                       # ⑧ 26_make_cand_crops.py · 32_vlm_run.py 와 같은 규약(E2/E3 저장 출력과 같은 입력)
+  context: 3.0              # 한 변 = max(박스 가로, 세로) × context, 하한 min_side
+  min_side: 64
+  base_size: 448            # 맥락 문장의 k = base_size / 한 변 (E2/E3 와 같은 값)
+  send_size: 224            # 실제로 보내는 크기(10/28 채택)
+  text: T3
+
+# MODS 클래스 → 우리 쪽 대응표 (50_mods_convert.py, 45_e4_score.py). 프로토콜 문서 · 10/31 대화 정리
+#   ship   → vessel  : 탐지기가 이름 붙이는 클래스, VLM A
+#   person → person  : held-out, 사람(VLM F, critical). 탐지기 학습에 없음
+#   other  → other   : 이름 없는 물체(부표 · 부유물 · 바위 등이 섞여 세부 클래스 채점 불가). 후보 재현율과 '물체 있음' 판정만
+#   negative → ignore: MODS 가 "물체 아님"으로 표시한 영역(반사 · 물보라). 채점에서 뺀다
+mods_class_map:
+  ship: vessel
+  person: person
+  other: other
+  negative: ignore
+# VLM 답 key 가 MODS 정답과 맞는지(45_e4_score.py). other 는 이름이 섞여 있어 선박 · 사람이 아닌 '물체'로 답하면 맞은 것으로 본다(느슨한 채점)
+mods_answer_ok:
+  vessel: [vessel]
+  person: [person]
+  other: [net_float, nav_mark, debris, lighthouse, animal]

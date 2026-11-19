@@ -1,0 +1,18 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.003.222 I srv  llama_server: initializing ...
+0.00.003.243 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.003.730 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.005.112 I srv    load_model: loading model 'scripts/../outputs/vlm_models/model-F16.gguf'
+0.00.012.720 E gguf_init_from_file: failed to open GGUF file 'scripts/../outputs/vlm_models/model-F16.gguf' (No such file or directory)
+0.00.012.819 E llama_model_load: error loading model: llama_model_loader: failed to load model from scripts/../outputs/vlm_models/model-F16.gguf
+0.00.012.827 E llama_model_load_from_file_impl: failed to load model
+0.00.012.853 E common_fit_params: encountered an error while trying to fit params to free device memory: failed to load model
+0.00.012.863 E gguf_init_from_file: failed to open GGUF file 'scripts/../outputs/vlm_models/model-F16.gguf' (No such file or directory)
+0.00.012.879 E llama_model_load: error loading model: llama_model_loader: failed to load model from scripts/../outputs/vlm_models/model-F16.gguf
+0.00.012.881 E llama_model_load_from_file_impl: failed to load model
+0.00.012.883 E cmn  common_init_: failed to load model 'scripts/../outputs/vlm_models/model-F16.gguf'
+0.00.012.886 E srv    load_model: failed to load model, 'scripts/../outputs/vlm_models/model-F16.gguf'
+0.00.012.888 I srv    operator(): operator(): cleaning up before exit...
+0.00.013.156 E srv  llama_server: exiting due to model loading error

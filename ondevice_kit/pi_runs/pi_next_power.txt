@@ -1,0 +1,207 @@
+#!/usr/bin/env bash
+# ============ Pi 에서 할 일 (2026-11-10 작성) — 전원 정상화 뒤 지연 다시 재기 (우선순위 1–5) ============
+# 왜:
+#   10/31–11/07 의 Pi 측정은 모두 저전압 스로틀(get_throttled 0x50005) 상태였다. 어댑터를 공식 27 W(5 V 5 A)로 바꾼 뒤
+#   전압 · 클럭의 영향을 받는 지연만 다시 잰다. 메모리 · 답(정확도)은 전압과 무관해 다시 재지 않는다.
+#     1) ④ 4K 프레임 FPS (수평선 검출 · 저장값)  — 11/07 0.96 · 0.98 FPS, 1 FPS 미달. 판정이 바뀔 수 있는 유일한 항목
+#     2) E4 Cascade (채택 큐 설정)                — 11/07 1.9회/분 · 지속 트랙 판단 13.1% · p95 35.0 s · 버린 프레임 3
+#     3) ⑥ VLM T Q8_0 (52장 + 탐지기 FP32 동시)   — 11/07 16.2 s (범위 14.9–16.7 s)
+#     4) ① 탐지기 타일 지연 FP32 · INT8           — 11/07 189 · 111 ms (1.70배)
+#     5) F16 T (기준선 B)                         — 11/07 24.3 s (+11%, 동시 실행 때만 느려짐 → 전원 탓인지 확인)
+#   스크립트 · 모델 · 입력 · 큐 설정은 11/07(pi_next_1107.txt)과 같다. 다른 것은 전원뿐이다.
+#   새로 넣은 것: (가) 시작 전 전원 확인 — 부하 40초 동안 저전압이 다시 보이면 멈춘다
+#                 (나) 측정 내내 2초마다 스로틀 값 · ARM 클럭 · 입력 전압(EXT5V)을 power.tsv 에 남긴다(그동안은 쉴 때 클럭만 있었다)
+#
+# 먼저 Pi 전원을 공식 27 W 어댑터로 바꾸고 재부팅한다(재부팅해야 get_throttled 의 '이전에 있었음' 표시도 지워진다).
+# 브라우저로 Pi 홈(~)에 이 파일 하나만 올린다 (서버 JH/pi_bundle/upload_power/ 에 있음). 키트는 11/07 판 그대로 쓴다.
+# Pi 터미널에서:
+#     tmux attach -t next        (없다고 하면: tmux new -s next)
+#     bash ~/pi_next_power.txt
+#   전원 확인에서 멈췄는데 그래도 재고 싶으면: FORCE=1 bash ~/pi_next_power.txt
+#
+# 하는 일 (약 1시간 45분): 0) 전원 확인 1분 → 1) 타일 5분 → 2) VLM 52장 F16 · Q8_0 40분 → 3) E4 전체 45분
+# 끝나면 ~/pi_logs_power_<날짜>.tar.gz 를 올려 주거나 "=== 결과 요약 ===" 아래부터 끝까지 보내 주면 된다.
+# 중간에 끊겼으면 같은 명령을 다시 치면 된다(측정은 새 폴더에 처음부터).
+# ===================================================================================================
+set -u
+K=~/ondevice_kit
+cd "$K" || { echo "!! $K 가 없다"; exit 1; }
+source ~/venv-ondevice/bin/activate || { echo "!! ~/venv-ondevice 가 없다"; exit 1; }
+TAG=$(date +%m%d)
+exec > >(tee -a ~/pi_next_power_$TAG.out) 2>&1
+echo "시작 $(date '+%F %T')  호스트 $(hostname)"
+export LLAMA_DIR=~/llama.cpp PORT=18080
+FP32=pi_inputs/yolo11n.onnx
+INT8=pi_inputs/yolo11n_int8.onnx
+NC=52
+CROPS=pi_inputs/vlm_eval52/crops.csv
+command -v vcgencmd > /dev/null || { echo "!! vcgencmd 가 없다 — 전원 상태를 잴 수 없다"; exit 1; }
+
+echo
+echo "=== 0) 파일 확인 ==="
+grep -q "def want_call" scripts/44_e4_run.py && echo "44_e4_run.py 11/07 판 확인" || { echo "!! 44_e4_run.py 가 옛 판이다(11/07 kit_repro_1107.zip 을 먼저 풀어야 한다)"; exit 1; }
+grep -nE "^  min_hits:|^  skip_det_conf:" configs/e4.yaml
+[ -d ~/mods_e4 ] || { echo "!! ~/mods_e4 가 없다(2차 E4 때 풀어 둔 MODS 묶음)"; exit 1; }
+for f in $FP32 $INT8 "$CROPS" pi_inputs/vlm_eval52/ref_bf16_T3_224.jsonl pi_inputs/frames outputs/vlm_models/model-F16.gguf \
+         outputs/vlm_models/model-Q8_0.gguf outputs/vlm_models/mmproj-F16.gguf "$LLAMA_DIR/build/bin/llama-server"; do
+  [ -e "$f" ] && echo "있음: $f" || { echo "!! 없음: $f"; exit 1; }
+done
+pkill -f "44_e4_run.py" 2>/dev/null && sleep 2
+if pgrep -a llama-server; then echo "  llama-server 가 떠 있어 끈다"; pkill -x llama-server; sleep 3; fi
+bash env/pi_prepare_run.sh --report || true
+R=logs/power_$(date +%m%d_%H%M); mkdir -p "$R"
+cp logs/run_state_*.txt "$R"/ 2>/dev/null || true
+echo "지금 get_throttled: $(vcgencmd get_throttled)  (재부팅 뒤라면 0x0 이어야 한다)"
+echo "지금 입력 전압: $(vcgencmd pmic_read_adc EXT5V_V 2>/dev/null || echo 읽기 실패)"
+
+# 측정 내내 2초마다: 시각 · 스로틀 · ARM 클럭(Hz) · 입력 전압 · 부하. 단계 경계는 marks.txt 에 남긴다.
+power_log() {
+  while :; do
+    printf '%s\t%s\t%s\t%s\t%s\n' "$(date +%s)" "$(vcgencmd get_throttled | cut -d= -f2)" "$(vcgencmd measure_clock arm | cut -d= -f2)" \
+      "$(vcgencmd pmic_read_adc EXT5V_V 2>/dev/null | grep -oE '=[0-9.]+V' | tr -d '=V')" "$(cut -d' ' -f1 /proc/loadavg)"
+    sleep 2
+  done
+}
+printf 't\tthrottled\tarm_hz\text5v\tload1\n' > "$R/power.tsv"
+power_log >> "$R/power.tsv" &
+PW=$!
+trap 'kill $PW 2>/dev/null' EXIT
+mark() { echo "$(date +%s) $1" >> "$R/marks.txt"; }
+
+echo
+echo "=== 0) 전원 확인: 탐지기 FP32 4K 프레임을 40초 반복하며 저전압이 보이는지 본다 ==="
+mark gate
+python scripts/41_det_bench.py --model $FP32 --mode frame --frames pi_inputs/frames --env jeongja1 --threads 4 --loop 40 --out "$R/gate.json" > /dev/null
+sleep 2
+python - "$R" <<'PY'
+import os, sys
+R = sys.argv[1]
+t0 = int(open(os.path.join(R, 'marks.txt')).read().split()[0])
+rows = [l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'power.tsv'))][1:]
+rows = [r for r in rows if r[0].isdigit() and int(r[0]) >= t0]
+now = [int(r[1], 16) & 0xF for r in rows if r[1].startswith('0x')]
+bad = sum(v & 0x5 != 0 for v in now)
+hz = sorted(int(r[2]) for r in rows if r[2].isdigit())
+v = [float(r[3]) for r in rows if r[3]]
+clk = f'최소 {hz[0] / 1e6:.0f} · 중앙 {hz[len(hz) // 2] / 1e6:.0f} MHz' if hz else '읽기 실패'
+print(f'  표본 {len(rows)}개: 저전압 · 제한 "지금" 표시 {bad}개, ARM 클럭 {clk}, 입력 전압 최소 {min(v) if v else "읽기 실패"} V')
+if not now:
+    bad = 1   # 스로틀 값을 하나도 못 읽었으면 정상으로 보지 않는다
+open(os.path.join(R, 'gate_ok'), 'w').write('0' if bad else '1')
+PY
+if [ "$(cat "$R/gate_ok" 2>/dev/null)" != 1 ]; then
+  if [ "${FORCE:-0}" = 1 ]; then
+    echo "  !! 부하 중 저전압이 아직 보인다. FORCE=1 이라 그대로 잰다(결과는 '전원 정상' 값이 아니다)."
+  else
+    echo "  !! 부하 중 저전압이 아직 보인다 → 멈춘다. 어댑터(5 V 5 A, USB-C PD)와 케이블을 확인하고 재부팅한 뒤 다시 실행해 주세요."
+    echo "     (그래도 재려면 FORCE=1 bash ~/pi_next_power.txt)"
+    vcgencmd get_throttled
+    tar czf ~/pi_logs_power_$TAG.tar.gz -C ~/ondevice_kit "$R" 2>/dev/null
+    exit 1
+  fi
+else
+  echo "  전원 정상: 부하 중 저전압 · 제한 없음 → 측정을 시작한다"
+fi
+
+echo
+echo "=== 1) 탐지기 타일 지연 ($(date '+%T') 시작, 약 5분) ==="
+mark tiles
+for m in fp32:$FP32 int8:$INT8; do
+  for t in 4 2; do
+    python scripts/41_det_bench.py --model "${m#*:}" --mode tile --threads $t --out "$R/det_tile_${m%%:*}_t$t.json" > /dev/null \
+      && echo "  - ${m%%:*} 스레드 $t 끝" || echo "  !! ${m%%:*} 스레드 $t 실패"
+  done
+done
+
+echo
+echo "=== 2) VLM 52장 + 탐지기 FP32 동시 ($(date '+%T') 시작, 약 40분) ==="
+L2=$R/vlm52
+A=($FP32 "$CROPS" pi_inputs/frames $NC jeongja1)
+for ph in "F16 1 224" "Q8_0 1 224"; do
+  mark "vlm_${ph%% *}"
+  echo "  - [$ph] $(date '+%T')"
+  LOGDIR=$L2 PHASE="$ph" bash scripts/43_pi_baseline.sh "${A[@]}" || echo "  !! [$ph] 실패 ($L2/failed.txt)"
+done
+
+echo
+echo "=== 3) E4: 4K 프레임 → Detector-only → Cascade(채택 큐 설정) ($(date '+%T') 시작, 약 45분) ==="
+mark e4
+L3=$R/e4; export LOGDIR=$L3
+bash scripts/46_e4_pi.sh $INT8 ~/mods_e4 2>&1 | tee "$R/e4.console.log"
+unset LOGDIR
+mark end
+cp logs/run_state_*.txt "$R"/ 2>/dev/null || true
+kill $PW 2>/dev/null
+
+echo
+echo "=== 결과 요약 ==="
+echo "결과 폴더: $R"
+python - "$R" <<'PY'
+import json, os, sys
+R = sys.argv[1]
+def j(p):
+    p = os.path.join(R, p)
+    return json.load(open(p)) if os.path.exists(p) else None
+print('[전원] 단계별 스로틀 "지금" 표시 비율 · ARM 클럭 · 입력 전압 (저전압 때 11/07: 0x50005 내내)')
+marks = [l.split(maxsplit=1) for l in open(os.path.join(R, 'marks.txt'))]
+marks = [(int(t), n.strip()) for t, n in marks]
+rows = [l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'power.tsv'))][1:]
+rows = [r for r in rows if r[0].isdigit()]
+for (t0, name), (t1, _) in zip(marks, marks[1:] + [(10 ** 12, '')]):
+    s = [r for r in rows if t0 <= int(r[0]) < t1]
+    if not s:
+        continue
+    now = [int(r[1], 16) & 0xF for r in s if r[1].startswith('0x')]
+    hz = sorted(int(r[2]) / 1e6 for r in s if r[2].isdigit())
+    v = [float(r[3]) for r in s if r[3]]
+    print(f'  {name:8s} 표본 {len(s):4d}: 저전압 지금 {sum(x & 1 != 0 for x in now) / max(len(now), 1):.0%}, 제한 지금 {sum(x & 4 != 0 for x in now) / max(len(now), 1):.0%}, '
+          f'클럭 최소 {hz[0] if hz else 0:.0f} · 중앙 {hz[len(hz) // 2] if hz else 0:.0f} MHz, 전압 최소 {min(v) if v else "-"} V')
+print('[1 · ④] 탐지기 타일 추론 p50 / p95 ms (11/07 저전압: FP32 189 · xhead 111, 스레드 4)')
+for m in ('fp32', 'int8'):
+    for t in (4, 2):
+        d = j(f'det_tile_{m}_t{t}.json')
+        if d:
+            x = d.get('infer_ms') or {}
+            print(f'  {m} t{t}: 추론 {x.get("p50")} / {x.get("p95")} (전처리 p50 {(d.get("prep_ms") or {}).get("p50")})')
+f, i = j('det_tile_fp32_t4.json'), j('det_tile_int8_t4.json')
+if f and i:
+    print(f'  배율 FP32 / INT8 (스레드 4): {f["infer_ms"]["p50"] / i["infer_ms"]["p50"]:.2f}배 (11/07 1.70배, 기준 ① ≥ 1.5)')
+print('[④] 4K 프레임 (11/07 저전압: 수평선 검출 1,029 ms · 0.96 FPS, 저장값 1,014 ms · 0.98 FPS, 기준 ≥ 1 FPS)')
+for n in ('det_frame_hz_t4', 'det_frame_stored_t4'):
+    d = j(os.path.join('e4', n + '.json'))
+    if d:
+        hz = d.get('horizon_ms', {}) or {}
+        print(f'  {n}: 합계 p50 {d["total_ms"]["p50"]} ms, 추론 p50 {d["infer_ms"]["p50"]} ms, {d["fps"]} FPS, 수평선 p50 {hz.get("p50")} ms')
+for sub in ('vlm52', 'e4'):
+    d = os.path.join(R, sub)
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if f.startswith('mem_') and f.endswith('.summary.json'):
+            m = json.load(open(os.path.join(d, f)))
+            print(f'  메모리 {sub}/{f[4:-13]}: 합계 최대 {m["sum_rss_peak_mb_sampled"]} MB, 스왑 최대 {m["swap_used_max_mb"]} MB, 최고 {m["temp_max_c"]} °C, 스로틀 {m["throttled_seen"] or "없음"}')
+PY
+echo "--- [3 · 5] VLM 52장 (11/07 저전압: T F16 24.3 · Q8_0 16.2 s, 일치 F16 52 · Q8_0 50/52) ---"
+SUMMARY_ONLY=1 LOGDIR=$R/vlm52 bash scripts/43_pi_baseline.sh "${A[@]}" 2>/dev/null | grep -v "결과 없음"
+echo "--- [2] E4 (11/07 저전압: Detector-only 400 ms · Cascade 31회 1.9회/분, 지속 트랙 판단 23/175 = 13.1%, p95 35.0 s, 버린 프레임 3) ---"
+cat "$R/e4/summary.txt" 2>/dev/null || echo "!! E4 summary.txt 가 없다"
+python - "$R/e4" <<'PY'
+import glob, json, os, sys
+import numpy as np
+for d in sorted(x for x in glob.glob(os.path.join(sys.argv[1], 'cas_*')) if os.path.isdir(x)):
+    c = json.load(open(os.path.join(d, 'config.json')))
+    tr = [json.loads(l) for l in open(os.path.join(d, 'tracks.jsonl'))]
+    ca = [json.loads(l) for l in open(os.path.join(d, 'calls.jsonl'))]
+    need = [t for t in tr if t['decided_by'] in (None, 'vlm')]
+    n3 = [t for t in need if t['hits'] >= 3]
+    j3 = [t for t in n3 if t.get('vlm_latency_s') is not None]
+    lat = [t['vlm_latency_s'] for t in tr if t['decided_by'] == 'vlm']
+    print(f'{os.path.basename(d)}: min_hits {c["track"]["min_hits"]}, skip_det_conf {c["queue"].get("skip_det_conf")}, 처리/버림 {c.get("processed")}/{c.get("skipped")}, '
+          f'호출 {len(ca)}, T p50 {np.median([x["T_s"] for x in ca]):.2f} s')
+    print(f'  3프레임 이상 {len(n3)} 중 판단 {len(j3)} ({len(j3) / max(len(n3), 1):.1%}), '
+          f'판단 지연 p50/p95 {np.percentile(lat, 50):.1f}/{np.percentile(lat, 95):.1f} s' if lat else '  판단 없음')
+PY
+[ -f "$R/e4/failed.txt" ] && { echo "--- E4 실패 ---"; cat "$R/e4/failed.txt"; }
+[ -f "$R/vlm52/failed.txt" ] && { echo "--- VLM 실패 ---"; cat "$R/vlm52/failed.txt"; }
+vcgencmd get_throttled; vcgencmd measure_temp
+tar czf ~/pi_logs_power_$TAG.tar.gz -C ~/ondevice_kit "$R" 2>/dev/null
+ls -la ~/pi_logs_power_$TAG.tar.gz
+echo "끝 $(date '+%F %T')"

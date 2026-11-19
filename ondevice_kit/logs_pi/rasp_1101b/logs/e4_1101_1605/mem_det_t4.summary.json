@@ -1,0 +1,25 @@
+{
+ "samples": 9765,
+ "duration_s": 979.0,
+ "cgroup": null,
+ "procs": {
+  "425250": {
+   "cmd": "python scripts/44_e4_run.py --clip ~/mods_e4/clips/kope101-00020790-00022680.jsonl ~/mods_e4/clips/kope104-00057660-00058480.jsonl ~/",
+   "max_VmHWM_mb": 272.0,
+   "max_VmRSS_mb": 272.0,
+   "max_RssAnon_mb": 212.0,
+   "max_RssFile_mb": 60.1,
+   "max_VmSwap_mb": 0
+  }
+ },
+ "cgroup_peak_mb": null,
+ "sum_rss_peak_mb_sampled": 272.0,
+ "mem_available_min_mb": 6847.1,
+ "swap_used_max_mb": 333.4,
+ "pgmajfault_total": 59,
+ "temp_max_c": 50.5,
+ "throttled_seen": [
+  "0x50000",
+  "0x50005"
+ ]
+}

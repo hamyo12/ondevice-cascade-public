@@ -1,0 +1,3 @@
+[f16] 서버가 뜨지 않음(server_f16.log)
+[f16_det] 서버가 뜨지 않음(server_f16_det.log)
+[q8_0_det] 서버가 뜨지 않음(server_q8_0_det.log)

@@ -1,0 +1,73 @@
+{
+ "config": {
+  "model": "yolo11n.onnx",
+  "model_sha256": "50fd27184eb1c3aa",
+  "onnxruntime": "1.31.1",
+  "providers": [
+   "CPUExecutionProvider"
+  ],
+  "threads": 2,
+  "spin": false,
+  "mode": "frame",
+  "loop_s": 86400.0,
+  "horizon": "stored",
+  "tiles_cfg": {
+   "band_offset": 160,
+   "near": true
+  }
+ },
+ "frames": 335,
+ "inputs_per_frame": [
+  8
+ ],
+ "fps": 0.268,
+ "horizon_src": {},
+ "decode_ms": {
+  "n": 335,
+  "mean": 76.81,
+  "p50": 74.18,
+  "p95": 112.06,
+  "p99": 124.7,
+  "max": 137.1
+ },
+ "horizon_ms": {
+  "n": 335,
+  "mean": 0.03,
+  "p50": 0.03,
+  "p95": 0.05,
+  "p99": 0.06,
+  "max": 0.09
+ },
+ "tiles_ms": {
+  "n": 335,
+  "mean": 43.16,
+  "p50": 38.21,
+  "p95": 76.81,
+  "p99": 88.04,
+  "max": 101.78
+ },
+ "prep_ms": {
+  "n": 335,
+  "mean": 35.95,
+  "p50": 33.84,
+  "p95": 55.43,
+  "p99": 71.77,
+  "max": 89.6
+ },
+ "infer_ms": {
+  "n": 335,
+  "mean": 3581.41,
+  "p50": 3592.19,
+  "p95": 3883.82,
+  "p99": 3965.77,
+  "max": 4013.61
+ },
+ "total_ms": {
+  "n": 335,
+  "mean": 3737.36,
+  "p50": 3754.03,
+  "p95": 4056.33,
+  "p99": 4116.84,
+  "max": 4204.24
+ }
+}
